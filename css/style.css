@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   luisdantas.studio — Styles
+   luisdantas.studio - Styles
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Variables ───────────────────────────────────────────────── */
@@ -78,7 +78,7 @@ a {
   text-decoration: none;
 }
 
-/* Base heading colors — light por padrão, claro em seções escuras */
+/* Base heading colors - light por padrão, claro em seções escuras */
 h2 {
   color: var(--text);
 }
@@ -202,7 +202,7 @@ button {
   text-decoration: none;
 }
 
-/* Primary — dark fill, terracota hover */
+/* Primary - dark fill, terracota hover */
 .btn--primary {
   background-color: #1A1A1A;
   color: #FFFFFF;
@@ -215,7 +215,7 @@ button {
   transform: translateY(-1px);
 }
 
-/* Secondary — dark border, dark text; on dark sections inverts */
+/* Secondary - dark border, dark text; on dark sections inverts */
 .btn--secondary {
   background-color: transparent;
   color: #1A1A1A;
@@ -239,7 +239,7 @@ button {
   color: #FFFFFF;
 }
 
-/* Secondary-light — same as secondary (alias kept for compat) */
+/* Secondary-light - same as secondary (alias kept for compat) */
 .btn--secondary-light {
   background-color: transparent;
   color: #1A1A1A;
@@ -263,7 +263,7 @@ button {
   color: #FFFFFF;
 }
 
-/* WhatsApp — segue a paleta do site, não o verde padrão */
+/* WhatsApp - segue a paleta do site, não o verde padrão */
 .btn--whatsapp {
   background-color: #1A1A1A;
   color: #FFFFFF;
@@ -283,7 +283,7 @@ button {
    ANIMATIONS
    ═══════════════════════════════════════════════════════════════ */
 
-/* Fade reveal — for blocks, paragraphs, cards.
+/* Fade reveal - for blocks, paragraphs, cards.
    Entrada via animation (não transition): componentes com transition
    própria de hover (cards, steps) não conseguem sobrescrever a entrada,
    e o hover volta a funcionar normalmente assim que a animação termina. */
@@ -307,7 +307,7 @@ button {
 .reveal--d4.visible { animation-delay: 0.32s; }
 .reveal--d5.visible { animation-delay: 0.4s; }
 
-/* Hero & page-heroes — entrada no load (stagger aplicado pelo JS) */
+/* Hero & page-heroes - entrada no load (stagger aplicado pelo JS) */
 .reveal--load { opacity: 0; }
 
 .reveal--load.visible {
@@ -315,7 +315,7 @@ button {
   animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-/* Mask wipe — clip-path reveal for section titles */
+/* Mask wipe - clip-path reveal for section titles */
 .mask-wipe {
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
@@ -329,7 +329,7 @@ button {
 .mask-wipe--d1 { transition-delay: 0.12s; }
 .mask-wipe--d2 { transition-delay: 0.26s; }
 
-/* Line mask — per-line reveal for hero & manifesto headings */
+/* Line mask - per-line reveal for hero & manifesto headings */
 .line-mask {
   display: block;
   overflow: hidden;
@@ -351,7 +351,7 @@ button {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   AMBIENT MOTION — blobs vivos + grain
+   AMBIENT MOTION - blobs vivos + grain
    Movimento contínuo e lento nas seções escuras: os gradientes
    flutuam/orbitam e uma textura de filme cobre o site inteiro.
    ═══════════════════════════════════════════════════════════════ */
@@ -375,7 +375,7 @@ button {
   50% { transform: translate3d(12%, -10%, 0) scale(1.12); }
 }
 
-/* Grain — textura de filme sutil, cobre o site inteiro */
+/* Grain - textura de filme sutil, cobre o site inteiro */
 body::after {
   content: '';
   position: fixed;
@@ -439,7 +439,7 @@ body::after {
   box-shadow: 0 1px 0 #E8E8E8;
 }
 
-/* Dark variant — for pages with dark hero sections */
+/* Dark variant - for pages with dark hero sections */
 .header--dark {
   background-color: transparent;
   border-bottom-color: rgba(255, 255, 255, 0.06);
@@ -629,7 +629,7 @@ body::after {
   .hero { align-items: center; }
 }
 
-/* Blobs do hero — luz terracota em movimento contínuo */
+/* Blobs do hero - luz terracota em movimento contínuo */
 .hero__blob {
   position: absolute;
   border-radius: 50%;
@@ -783,7 +783,7 @@ body::after {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   MANIFESTO  (dark section — ponte entre serviços e cases)
+   MANIFESTO  (dark section - ponte entre serviços e cases)
    ═══════════════════════════════════════════════════════════════ */
 .manifesto {
   padding: 96px 0;
@@ -1450,12 +1450,12 @@ body::after {
 
 .footer__copy a:hover { color: rgba(240, 237, 232, 0.55); }
 
-/* Legacy aliases — keep for old markup */
+/* Legacy aliases - keep for old markup */
 .footer__top { display: contents; }
 .footer__links { display: contents; }
 
 /* ═══════════════════════════════════════════════════════════════
-   PAGE HERO  (inner pages — cases, contato)
+   PAGE HERO  (inner pages - cases, contato)
    ═══════════════════════════════════════════════════════════════ */
 .page-hero {
   padding: calc(var(--header-height) + 56px) 0 64px;
@@ -1790,7 +1790,7 @@ body::after {
 .contato-info__social a:hover { color: var(--accent); }
 
 /* ═══════════════════════════════════════════════════════════════
-   DORES — Homepage seção A (light)
+   DORES - Homepage seção A (light)
    ═══════════════════════════════════════════════════════════════ */
 .dores {
   padding: 80px 0;
@@ -1853,7 +1853,7 @@ body::after {
 .dores__cta:hover { gap: 10px; }
 
 /* ═══════════════════════════════════════════════════════════════
-   NUMEROS — Homepage seção B (light)
+   NUMEROS - Homepage seção B (light)
    ═══════════════════════════════════════════════════════════════ */
 .numeros {
   padding: 72px 0;
@@ -1924,7 +1924,7 @@ body::after {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   QUEM-E — Homepage seção C (dark)
+   QUEM-E - Homepage seção C (dark)
    ═══════════════════════════════════════════════════════════════ */
 .quem-e {
   padding: 80px 0;
@@ -2016,7 +2016,7 @@ body::after {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   PAGE HERO (shared — /servicos, /sobre)
+   PAGE HERO (shared - /servicos, /sobre)
    ═══════════════════════════════════════════════════════════════ */
 .page-hero {
   padding: calc(var(--header-height) + 56px) 0 64px;
@@ -2246,7 +2246,7 @@ body::after {
   overflow: hidden;
 }
 
-/* Modo Gritando — escopo restrito a esta seção (não vaza pro
+/* Modo Gritando - escopo restrito a esta seção (não vaza pro
    .section-title genérico) */
 .diferencial-section .section-title {
   font-family: var(--font-display-loud);
@@ -2578,7 +2578,7 @@ body::after {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   AMBIENT MOTION — aplica movimento contínuo aos blobs existentes
+   AMBIENT MOTION - aplica movimento contínuo aos blobs existentes
    das seções escuras (gradientes mais presentes + blend screen)
    ═══════════════════════════════════════════════════════════════ */
 .manifesto__blob,

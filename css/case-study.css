@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Case Study Pages — Styles
+   Case Study Pages - Styles
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Header Dark Variant (for case pages) ───────────────────── */
@@ -513,7 +513,7 @@
   flex-wrap: wrap;
 }
 
-/* CTA — cor de destaque do case (dourado The Golden Grill) */
+/* CTA - cor de destaque do case (dourado The Golden Grill) */
 .case-cta .btn--primary {
   background-color: #D4A437;
   border-color: #D4A437;
@@ -538,7 +538,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   BROWSER FRAME — moldura de navegador com site ao vivo (iframe)
+   BROWSER FRAME - moldura de navegador com site ao vivo (iframe)
    Usa os mesmos tokens dos cards de case: raio 16px, borda
    var(--border), sombra sutil, fundo neutro (sem gradiente).
    ═══════════════════════════════════════════════════════════════ */
@@ -697,7 +697,7 @@
   text-align: center;
 }
 
-/* Mobile: não injeta iframe — o print fica como fallback estático */
+/* Mobile: não injeta iframe - o print fica como fallback estático */
 @media (max-width: 899px) {
   .browser-frame__iframe { display: none; }
   .browser-frame__badge--live-only { display: none; }

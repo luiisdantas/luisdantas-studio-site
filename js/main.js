@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   luisdantas.studio — Main JS
+   luisdantas.studio - Main JS
    ═══════════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
 });
 
-/* ── Load animations (hero — above the fold) ─────────────────── */
+/* ── Load animations (hero - above the fold) ─────────────────── */
 function initLoadAnimations() {
   const loadEls = document.querySelectorAll('.reveal--load');
 
@@ -39,7 +39,7 @@ function initRevealAnimations() {
     });
   }, {
     /* threshold 0: elementos com clip-path (mask-wipe) reportam
-       intersectionRatio 0 mesmo na viewport — threshold > 0 nunca dispara */
+       intersectionRatio 0 mesmo na viewport - threshold > 0 nunca dispara */
     threshold: 0,
     rootMargin: '0px 0px -32px 0px'
   });
