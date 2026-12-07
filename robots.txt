@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /politica-de-privacidade
 
 Sitemap: https://luisdantas.studio/sitemap.xml
