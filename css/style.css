@@ -2629,3 +2629,51 @@ body::after {
   background: radial-gradient(circle, rgba(212, 135, 109, 0.13) 0%, transparent 70%);
   animation: blobFloatB 36s ease-in-out infinite;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   MARCA - logo em SVG (dezembro de 2026)
+   Header: so a tipografia, trocando conforme o tema do cabecalho.
+   Footer: assinatura completa (simbolo em cima, nome embaixo).
+   Nunca distorcer, girar ou recolorir: altura/largura definem o
+   tamanho e o outro eixo fica em auto.
+   ═══════════════════════════════════════════════════════════════ */
+.header__logo {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.header__logo-img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+/* cabecalho claro mostra a versao de fundo claro */
+.header__logo-img--on-dark { display: none; }
+
+/* cabecalho escuro inverte */
+.header--dark .header__logo-img--on-light { display: none; }
+.header--dark .header__logo-img--on-dark { display: block; }
+
+@media (max-width: 767px) {
+  .header__logo-img { height: 20px; }
+}
+
+/* Rodape: assinatura completa, minimo de 160px de largura */
+.footer__logo {
+  display: inline-block;
+  line-height: 0;
+}
+
+.footer__logo-img {
+  width: 160px;
+  height: auto;
+  display: block;
+}
+
+/* respiro de 1/4 da altura do D em volta da assinatura */
+.footer__head {
+  gap: 20px;
+  margin-bottom: 44px;
+}
