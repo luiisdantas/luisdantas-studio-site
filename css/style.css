@@ -168,12 +168,10 @@ button {
   position: relative;
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  .glass-card {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-}
+/* Sem backdrop-filter: atrás dos cards só há os blobs, que já são degradês
+   suaves, então o desfoque não aparece (diferença máxima medida: 4 de 255
+   níveis), mas era refeito a cada quadro porque os blobs se movem.
+   O vidro continua: fundo translúcido + borda + brilho do ::before. */
 
 .glass-card::before {
   content: '';
@@ -196,7 +194,7 @@ button {
   letter-spacing: 0.02em;
   padding: 14px 28px;
   border-radius: 6px;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
@@ -291,43 +289,55 @@ button {
 
 .reveal.visible {
   opacity: 1;
-  animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @keyframes revealUp {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(18px);
   }
 }
 
-.reveal--d1.visible { animation-delay: 0.08s; }
-.reveal--d2.visible { animation-delay: 0.16s; }
-.reveal--d3.visible { animation-delay: 0.24s; }
-.reveal--d4.visible { animation-delay: 0.32s; }
-.reveal--d5.visible { animation-delay: 0.4s; }
+.reveal--d1.visible { animation-delay: 0.06s; }
+.reveal--d2.visible { animation-delay: 0.12s; }
+.reveal--d3.visible { animation-delay: 0.18s; }
+.reveal--d4.visible { animation-delay: 0.24s; }
+.reveal--d5.visible { animation-delay: 0.3s; }
 
-/* Hero & page-heroes - entrada no load (stagger aplicado pelo JS) */
-.reveal--load { opacity: 0; }
+/* Hero & page-heroes - visíveis desde o primeiro quadro (o LCP não espera
+   JS nem opacidade). Entrada curta só com transform, em CSS puro, e tudo
+   termina em 0,4 s. */
+.reveal--load {
+  animation: heroIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
 
-.reveal--load.visible {
-  opacity: 1;
-  animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+.reveal--load:nth-child(2) { animation-delay: 0.03s; }
+.reveal--load:nth-child(3) { animation-delay: 0.06s; }
+.reveal--load:nth-child(4) { animation-delay: 0.08s; }
+
+@keyframes heroIn {
+  from { transform: translateY(12px); }
+}
+
+/* no hero, as linhas do título já começam no lugar (sem máscara) */
+.reveal--load .line-mask__inner {
+  transform: none;
+  transition: none;
 }
 
 /* Mask wipe - clip-path reveal for section titles */
 .mask-wipe {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: clip-path;
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mask-wipe.visible {
   clip-path: inset(0 0 0% 0);
 }
 
-.mask-wipe--d1 { transition-delay: 0.12s; }
-.mask-wipe--d2 { transition-delay: 0.26s; }
+.mask-wipe--d1 { transition-delay: 0.08s; }
+.mask-wipe--d2 { transition-delay: 0.16s; }
 
 /* Line mask - per-line reveal for hero & manifesto headings */
 .line-mask {
@@ -339,12 +349,12 @@ button {
 .line-mask__inner {
   display: block;
   transform: translateY(110%);
-  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.line-mask--d1 .line-mask__inner { transition-delay: 0.14s; }
-.line-mask--d2 .line-mask__inner { transition-delay: 0.28s; }
-.line-mask--d3 .line-mask__inner { transition-delay: 0.42s; }
+.line-mask--d1 .line-mask__inner { transition-delay: 0.07s; }
+.line-mask--d2 .line-mask__inner { transition-delay: 0.14s; }
+.line-mask--d3 .line-mask__inner { transition-delay: 0.21s; }
 
 .line-mask-parent.visible .line-mask__inner {
   transform: translateY(0);
@@ -379,23 +389,11 @@ button {
 body::after {
   content: '';
   position: fixed;
-  inset: -100%;
+  inset: 0;
   z-index: 2000;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: 0.05;
-  animation: grainShift 9s steps(8) infinite;
-}
-
-@keyframes grainShift {
-  0% { transform: translate(0, 0); }
-  12.5% { transform: translate(-3%, -4%); }
-  25% { transform: translate(4%, 2%); }
-  37.5% { transform: translate(-2%, 5%); }
-  50% { transform: translate(5%, -2%); }
-  62.5% { transform: translate(-4%, 1%); }
-  75% { transform: translate(2%, -5%); }
-  87.5% { transform: translate(-5%, 3%); }
 }
 
 /* Sem animação: conteúdo sempre visível (acessibilidade + fallback) */
@@ -412,9 +410,12 @@ body::after {
   }
 
   body::after,
-  [class*="__blob"] {
+  [class*="__blob"],
+  .hero__scroll-indicator span {
     animation: none !important;
   }
+
+  html { scroll-behavior: auto; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -429,13 +430,14 @@ body::after {
   height: var(--header-height);
   background-color: #FFFFFF;
   border-bottom: 1px solid #F0EDE8;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
+/* Sem backdrop-filter: com o fundo quase opaco o desfoque quase não
+   aparecia, mas era refeito a cada quadro da rolagem. Fundo opaco evita
+   que o texto de baixo apareça "fantasma" atrás do cabeçalho. */
 .header.scrolled {
-  background-color: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background-color: #FFFFFF;
   box-shadow: 0 1px 0 #E8E8E8;
 }
 
@@ -446,7 +448,7 @@ body::after {
 }
 
 .header--dark.scrolled {
-  background-color: rgba(11, 11, 15, 0.92);
+  background-color: #0C0C10; /* mesmo tom que o 0.92 tinha sobre as seções escuras */
   border-bottom-color: rgba(255, 255, 255, 0.05);
   box-shadow: none;
 }
@@ -566,7 +568,7 @@ body::after {
   height: 2px;
   background-color: #1A1A1A;
   border-radius: 2px;
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition);
 }
 
 .header--dark .header__menu-btn span {
@@ -634,7 +636,6 @@ body::after {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  mix-blend-mode: screen;
   will-change: transform;
 }
 
@@ -754,7 +755,7 @@ body::after {
   padding: 36px 28px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  transition: all var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
 .service-card:hover {
@@ -898,7 +899,7 @@ body::after {
   overflow: hidden;
   border: 1px solid var(--border);
   background-color: var(--white);
-  transition: all var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition);
   cursor: pointer;
   text-decoration: none;
   color: inherit;
@@ -1254,7 +1255,7 @@ body::after {
   border: 1px solid var(--border);
   border-radius: 0;
   color: var(--text);
-  transition: all var(--transition);
+  transition: border-color var(--transition), background-color var(--transition);
   outline: none;
 }
 
@@ -1538,7 +1539,7 @@ body::after {
   color: var(--text-body);
   background: transparent;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .filter-btn:hover {
@@ -1575,6 +1576,13 @@ body::after {
 }
 
 .case-item.hidden { display: none; }
+
+/* Ao filtrar, os cards que voltam entram juntos e rápido: sem os atrasos
+   em cascata do reveal (que existem para a rolagem, não para o filtro). */
+.cases-listing-grid.is-filtered .case-item.visible {
+  animation: revealUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: 0s;
+}
 
 .case-item:hover {
   transform: translateY(-4px);
@@ -1694,7 +1702,7 @@ body::after {
   border: 1px solid var(--border);
   border-radius: 0;
   color: var(--text);
-  transition: all var(--transition);
+  transition: border-color var(--transition), background-color var(--transition);
   outline: none;
   cursor: pointer;
   appearance: none;
@@ -1936,7 +1944,6 @@ body::after {
 .quem-e__blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
   pointer-events: none;
 }
 
@@ -2028,7 +2035,6 @@ body::after {
 .page-hero__blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
   pointer-events: none;
 }
 
@@ -2261,7 +2267,6 @@ body::after {
 .diferencial__blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
   pointer-events: none;
   width: 500px;
   height: 500px;
@@ -2586,8 +2591,20 @@ body::after {
 .quem-e__blob,
 .page-hero__blob,
 .diferencial__blob {
-  mix-blend-mode: screen;
   will-change: transform;
+}
+
+/* Brilhos que eram desfocados por filtro: o desfoque agora vem pronto no
+   degradê de um ::before maior (mesmo resultado, calculado a partir do blur
+   original), em vez de o navegador refazer o blur a cada quadro da animação.
+   O ::before anda junto com o blob, então o movimento não muda. */
+.quem-e__blob--1::before,
+.page-hero__blob--1::before,
+.page-hero__blob--2::before,
+.diferencial__blob::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
 }
 
 .manifesto__blob--1 {
@@ -2611,23 +2628,43 @@ body::after {
 }
 
 .quem-e__blob--1 {
-  background: radial-gradient(circle, rgba(212, 135, 109, 0.13) 0%, transparent 70%);
+  background: none;
   animation: blobOrbit 34s ease-in-out infinite;
 }
 
+.quem-e__blob--1::before {
+  inset: -113px;
+  background: radial-gradient(circle closest-side, rgba(212, 135, 109, 0.065) 0%, rgba(212, 135, 109, 0.063) 10%, rgba(212, 135, 109, 0.058) 20%, rgba(212, 135, 109, 0.049) 30%, rgba(212, 135, 109, 0.040) 40%, rgba(212, 135, 109, 0.030) 50%, rgba(212, 135, 109, 0.021) 60%, rgba(212, 135, 109, 0.013) 70%, rgba(212, 135, 109, 0.008) 80%, rgba(212, 135, 109, 0.004) 90%, rgba(212, 135, 109, 0.000) 100%);
+}
+
 .page-hero__blob--1 {
-  background: radial-gradient(circle, rgba(212, 135, 109, 0.16) 0%, transparent 65%);
+  background: none;
   animation: blobFloatA 36s ease-in-out infinite;
 }
 
+.page-hero__blob--1::before {
+  inset: -129px;
+  background: radial-gradient(circle closest-side, rgba(212, 135, 109, 0.075) 0%, rgba(212, 135, 109, 0.072) 10%, rgba(212, 135, 109, 0.066) 20%, rgba(212, 135, 109, 0.056) 30%, rgba(212, 135, 109, 0.044) 40%, rgba(212, 135, 109, 0.033) 50%, rgba(212, 135, 109, 0.023) 60%, rgba(212, 135, 109, 0.014) 70%, rgba(212, 135, 109, 0.008) 80%, rgba(212, 135, 109, 0.004) 90%, rgba(212, 135, 109, 0.000) 100%);
+}
+
 .page-hero__blob--2 {
-  background: radial-gradient(circle, rgba(232, 176, 127, 0.10) 0%, transparent 70%);
+  background: none;
   animation: blobDrift 30s ease-in-out infinite;
 }
 
+.page-hero__blob--2::before {
+  inset: -138px;
+  background: radial-gradient(circle closest-side, rgba(232, 176, 127, 0.032) 0%, rgba(232, 176, 127, 0.031) 10%, rgba(232, 176, 127, 0.028) 20%, rgba(232, 176, 127, 0.025) 30%, rgba(232, 176, 127, 0.020) 40%, rgba(232, 176, 127, 0.016) 50%, rgba(232, 176, 127, 0.012) 60%, rgba(232, 176, 127, 0.008) 70%, rgba(232, 176, 127, 0.005) 80%, rgba(232, 176, 127, 0.003) 90%, rgba(232, 176, 127, 0.000) 100%);
+}
+
 .diferencial__blob {
-  background: radial-gradient(circle, rgba(212, 135, 109, 0.13) 0%, transparent 70%);
+  background: none;
   animation: blobFloatB 36s ease-in-out infinite;
+}
+
+.diferencial__blob::before {
+  inset: -142px;
+  background: radial-gradient(circle closest-side, rgba(212, 135, 109, 0.054) 0%, rgba(212, 135, 109, 0.052) 10%, rgba(212, 135, 109, 0.048) 20%, rgba(212, 135, 109, 0.041) 30%, rgba(212, 135, 109, 0.033) 40%, rgba(212, 135, 109, 0.025) 50%, rgba(212, 135, 109, 0.018) 60%, rgba(212, 135, 109, 0.012) 70%, rgba(212, 135, 109, 0.007) 80%, rgba(212, 135, 109, 0.004) 90%, rgba(212, 135, 109, 0.000) 100%);
 }
 
 /* ═══════════════════════════════════════════════════════════════

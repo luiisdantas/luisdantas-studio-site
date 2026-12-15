@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=7">
 
   <!-- Breadcrumb Schema -->
   <script type="application/ld+json">
@@ -77,7 +77,6 @@
     /* ── Site Header override - keep dark on this page ─────────────── */
     .header {
       background: rgba(44, 44, 44, 0.97) !important;
-      backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .header.scrolled { background: rgba(30, 30, 30, 0.99) !important; }
@@ -95,6 +94,9 @@
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
     .ps-reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .ps-reveal { opacity: 1; transform: none; transition: none; }
+    }
     .ps-reveal-d1 { transition-delay: 0.12s; }
     .ps-reveal-d2 { transition-delay: 0.24s; }
     .ps-reveal-d3 { transition-delay: 0.36s; }
@@ -1896,7 +1898,7 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=4"></script>
+  <script src="/js/main.js?v=5"></script>
   <script>
     // ── Intersection Observer - scroll reveal ────────────────────────
     const revealEls = document.querySelectorAll('.ps-reveal');

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=7">
 
   <!-- Breadcrumb Schema -->
   <script type="application/ld+json">
@@ -191,8 +191,13 @@ section{padding:4.5rem 1rem 2.5rem}
 
 footer{background:var(--navyx);color:rgba(255,255,255,.4);text-align:center;padding:3rem 2rem;font-size:.7rem}
 footer img{max-width:120px;margin-bottom:1rem;opacity:.5}
-.rv{opacity:0;transform:translateY(20px);transition:all .6s ease}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .rv.vs{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.rv,.hb,.hl,.ht,.htx,.sc{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+.sl{animation:none}
+}
 </style>
   <style>
     /* ══ Site chrome overrides ════════════════════════════════════════
@@ -208,9 +213,7 @@ footer img{max-width:120px;margin-bottom:1rem;opacity:.5}
       border-bottom: 1px solid rgba(255,255,255,0.06) !important;
     }
     .header.header--dark.scrolled {
-      background-color: rgba(11, 11, 15, 0.92) !important;
-      backdrop-filter: blur(20px) !important;
-      -webkit-backdrop-filter: blur(20px) !important;
+      background-color: #0C0C10 !important;
       border-bottom-color: rgba(255,255,255,0.05) !important;
     }
 
@@ -654,7 +657,7 @@ footer img{max-width:120px;margin-bottom:1rem;opacity:.5}
       </div>
     </div>
   </footer>
-  <script src="/js/main.js?v=4"></script>
+  <script src="/js/main.js?v=5"></script>
 <script>
 // Scroll progress bar - guard: nb won't exist since we removed the presentation nav
 const nb = document.getElementById('nb');

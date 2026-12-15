@@ -3,26 +3,11 @@
    ═══════════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initLoadAnimations();
   initRevealAnimations();
   initHeaderScroll();
   initMobileMenu();
   initSmoothScroll();
-  initActiveNavLink();
-  initContactForm();
 });
-
-/* ── Load animations (hero - above the fold) ─────────────────── */
-function initLoadAnimations() {
-  const loadEls = document.querySelectorAll('.reveal--load');
-
-  loadEls.forEach((el, i) => {
-    const baseDelay = parseFloat(el.style.transitionDelay) || i * 0.15;
-    setTimeout(() => {
-      el.classList.add('visible');
-    }, baseDelay * 1000 + 80);
-  });
-}
 
 /* ── Scroll-triggered reveals ────────────────────────────────── */
 function initRevealAnimations() {
@@ -48,16 +33,21 @@ function initRevealAnimations() {
 }
 
 /* ── Header scroll effect ────────────────────────────────────── */
+/* Sem listener de scroll: um marcador invisível a 60px do topo avisa
+   quando sai da tela. Ler window.scrollY a cada evento forçava o
+   navegador a recalcular estilo/layout durante a rolagem. */
 function initHeaderScroll() {
   const header = document.getElementById('header');
-  if (!header) return;
+  if (!header || !('IntersectionObserver' in window)) return;
 
-  const handleScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 60);
-  };
+  const sentinel = document.createElement('div');
+  sentinel.setAttribute('aria-hidden', 'true');
+  sentinel.style.cssText = 'position:absolute;top:60px;left:0;width:1px;height:1px;pointer-events:none;';
+  document.body.prepend(sentinel);
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+  new IntersectionObserver(([entry]) => {
+    header.classList.toggle('scrolled', !entry.isIntersecting);
+  }).observe(sentinel);
 }
 
 /* ── Mobile menu toggle ──────────────────────────────────────── */
@@ -83,13 +73,15 @@ function initMobileMenu() {
 
 /* ── Smooth scroll ───────────────────────────────────────────── */
 function initSmoothScroll() {
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
 
       if (targetId === '#') {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior });
         history.replaceState(null, '', window.location.pathname);
         return;
       }
@@ -97,7 +89,7 @@ function initSmoothScroll() {
       const target = document.querySelector(targetId);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        target.scrollIntoView({ behavior });
         setTimeout(() => {
           history.replaceState(null, '', window.location.pathname);
         }, 800);
@@ -109,7 +101,7 @@ function initSmoothScroll() {
     const target = document.querySelector(window.location.hash);
     if (target) {
       setTimeout(() => {
-        target.scrollIntoView({ behavior: 'smooth' });
+        target.scrollIntoView({ behavior });
         setTimeout(() => {
           history.replaceState(null, '', window.location.pathname);
         }, 800);
@@ -118,90 +110,3 @@ function initSmoothScroll() {
   }
 }
 
-/* ── Active nav link ─────────────────────────────────────────── */
-function initActiveNavLink() {
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.header__link');
-  if (!sections.length || !navLinks.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-        });
-      }
-    });
-  }, {
-    threshold: 0.3,
-    rootMargin: `-${getComputedStyle(document.documentElement).getPropertyValue('--header-height')} 0px -40% 0px`
-  });
-
-  sections.forEach((section) => observer.observe(section));
-}
-
-/* ── Contact form ────────────────────────────────────────────── */
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    const name = form.querySelector('#name').value.trim();
-    const contact = form.querySelector('#contact').value.trim();
-    const message = form.querySelector('#message').value.trim();
-
-    if (!name || !contact || !message) {
-      showFormMessage(form, 'Por favor, preencha todos os campos.', 'error');
-      return;
-    }
-
-    submitBtn.textContent = 'Enviando...';
-    submitBtn.disabled = true;
-
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (response.ok) {
-        form.reset();
-        showFormMessage(form, 'Mensagem enviada! Respondo em até 24 horas.', 'success');
-      } else {
-        showFormMessage(form, 'Erro ao enviar. Tente pelo WhatsApp.', 'error');
-      }
-    } catch {
-      showFormMessage(form, 'Erro de conexão. Tente pelo WhatsApp.', 'error');
-    } finally {
-      submitBtn.textContent = originalText;
-      submitBtn.disabled = false;
-    }
-  });
-}
-
-function showFormMessage(form, message, type) {
-  const existing = form.querySelector('.form-message');
-  if (existing) existing.remove();
-
-  const el = document.createElement('p');
-  el.className = `form-message form-message--${type}`;
-  el.textContent = message;
-  el.style.cssText = `
-    text-align: center;
-    font-size: 0.85rem;
-    padding: 12px;
-    border-radius: 6px;
-    margin-top: 8px;
-    background: rgba(212, 135, 109, 0.12);
-    color: #D4876D;
-  `;
-
-  form.appendChild(el);
-  setTimeout(() => el.remove(), 5000);
-}
