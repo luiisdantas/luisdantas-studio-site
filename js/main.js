@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeaderScroll();
   initMobileMenu();
   initSmoothScroll();
+  initCursor();
 });
 
 /* ── Scroll-triggered reveals ────────────────────────────────── */
@@ -110,3 +111,74 @@ function initSmoothScroll() {
   }
 }
 
+/* ── Cursor (ponto) ──────────────────────────────────────────── */
+/* Só com mouse/trackpad. Anda 1:1 com o mouse (transform direto, sem
+   easing) e só trabalha quando o mouse se move: sem loop contínuo.
+   A seta nativa só some quando html.has-cursor entra (1º movimento);
+   se o JS falhar, o site continua com a seta normal. */
+function initCursor() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const root = document.documentElement;
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML = '<span class="cursor__dot"></span><span class="cursor__ring"></span><span class="cursor__label">Ver case</span>';
+  document.body.appendChild(cursor);
+
+  const CARD = '.case-card, .case-item';
+  const LINK = 'a, button, [role="button"], label, summary';
+  const NATIVE = 'input, textarea, select, iframe';
+  /* fundos terracota e ocre (no hover dos botões também): ponto escuro */
+  const DARK = '.btn--primary, .btn--whatsapp, .dark-section .btn--secondary, .header__link--cta, .filter-btn.active, .sobre__placeholder, .case-image__placeholder--accent';
+
+  let x = 0;
+  let y = 0;
+  let queued = false;
+  let current = null;
+
+  const render = () => {
+    queued = false;
+    cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
+
+  const update = (target) => {
+    if (target === current) return;
+    current = target;
+    const el = target instanceof Element ? target : null;
+    const native = !!(el && el.closest(NATIVE));
+    const card = !native && !!(el && el.closest(CARD));
+    const link = !native && !card && !!(el && el.closest(LINK));
+    /* .dk = seções do case Bernardelli, onde o botão é verde */
+    const dark = !!(el && el.closest(DARK) && !el.closest('.dk'));
+    cursor.classList.toggle('is-hidden', native);
+    cursor.classList.toggle('is-card', card);
+    cursor.classList.toggle('is-link', link);
+    cursor.classList.toggle('is-dark', dark);
+  };
+
+  document.addEventListener('mousemove', (e) => {
+    x = e.clientX;
+    y = e.clientY;
+    if (!root.classList.contains('has-cursor')) {
+      render();
+      update(e.target);
+      root.classList.add('has-cursor');
+      return;
+    }
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(render);
+    }
+  }, { passive: true });
+
+  document.addEventListener('mouseover', (e) => update(e.target), { passive: true });
+
+  /* saiu da janela: some até o mouse voltar */
+  document.addEventListener('mouseout', (e) => {
+    if (!e.relatedTarget) {
+      current = null;
+      cursor.classList.add('is-hidden');
+    }
+  }, { passive: true });
+}
