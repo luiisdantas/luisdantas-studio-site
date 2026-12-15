@@ -25,9 +25,6 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/icone-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css?v=7">
 
   <!-- Breadcrumb Schema -->
@@ -44,6 +41,11 @@
   </script>
 
   <style>
+/* Fontes do cliente (no próprio site, subset latin) */
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fonts/dm-sans-latin-wght.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/dm-sans-latin-400-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/dm-serif-display-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Serif Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/dm-serif-display-latin-400-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
 --navy:#0A2647;--navy2:#144272;--navy3:#1E5280;--navyx:#061A33;
@@ -318,7 +320,6 @@ html{scroll-behavior:auto}
   <header class="header header--dark" id="header">
     <div class="container header__inner">
       <a href="/" class="header__logo" aria-label="luisdantas.studio">
-        <img src="/assets/images/brand/logo-tipografia-clara.svg" alt="luisdantas.studio" class="header__logo-img header__logo-img--on-light" width="141" height="22">
         <img src="/assets/images/brand/logo-tipografia-escura.svg" alt="luisdantas.studio" class="header__logo-img header__logo-img--on-dark" width="141" height="22">
       </a>
       <nav class="header__nav" id="nav">
@@ -635,7 +636,7 @@ html{scroll-behavior:auto}
     <div class="container">
       <div class="footer__head">
         <a href="/" class="footer__logo" aria-label="luisdantas.studio">
-          <img src="/assets/images/brand/logo-assinatura-escura.svg" alt="luisdantas.studio" class="footer__logo-img" width="160" height="183">
+          <img src="/assets/images/brand/logo-assinatura-escura.svg" alt="luisdantas.studio" class="footer__logo-img" width="160" height="183" loading="lazy" decoding="async">
         </a>
         <span class="footer__location">Curitiba, PR, Brasil</span>
       </div>
@@ -657,7 +658,7 @@ html{scroll-behavior:auto}
       </div>
     </div>
   </footer>
-  <script src="/js/main.js?v=5"></script>
+  <script defer src="/js/main.js?v=5"></script>
 <script>
 // Scroll progress bar - guard: nb won't exist since we removed the presentation nav
 const nb = document.getElementById('nb');

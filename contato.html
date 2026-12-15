@@ -31,10 +31,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/icone-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@1,900&family=Fraunces:ital,wght@1,300&family=Instrument+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="preload" href="/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
   {
@@ -75,7 +74,6 @@
   <header class="header header--dark" id="header">
     <div class="container header__inner">
       <a href="/" class="header__logo" aria-label="luisdantas.studio">
-        <img src="/assets/images/brand/logo-tipografia-clara.svg" alt="luisdantas.studio" class="header__logo-img header__logo-img--on-light" width="141" height="22">
         <img src="/assets/images/brand/logo-tipografia-escura.svg" alt="luisdantas.studio" class="header__logo-img header__logo-img--on-dark" width="141" height="22">
       </a>
 
@@ -205,7 +203,7 @@
     <div class="container">
       <div class="footer__head">
         <a href="/" class="footer__logo" aria-label="luisdantas.studio">
-          <img src="/assets/images/brand/logo-assinatura-escura.svg" alt="luisdantas.studio" class="footer__logo-img" width="160" height="183">
+          <img src="/assets/images/brand/logo-assinatura-escura.svg" alt="luisdantas.studio" class="footer__logo-img" width="160" height="183" loading="lazy" decoding="async">
         </a>
         <span class="footer__location">Curitiba, PR, Brasil</span>
       </div>
@@ -228,7 +226,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5"></script>
+  <script defer src="js/main.js?v=5"></script>
   <script>
     (function () {
       var form      = document.getElementById('contact-form');
