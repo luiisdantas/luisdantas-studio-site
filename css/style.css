@@ -258,6 +258,20 @@ button {
   transform: translateY(-1px);
 }
 
+/* Primary em seção escura: vira terracota, como o CTA do cabeçalho.
+   Com o fundo #1A1A1A o botão ficava da mesma cor da seção e sumia. */
+.dark-section .btn--primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #1A1A1A;
+}
+
+.dark-section .btn--primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #1A1A1A;
+}
+
 /* Secondary - dark border, dark text; on dark sections inverts */
 .btn--secondary {
   background-color: transparent;
@@ -318,6 +332,21 @@ button {
   background-color: var(--accent);
   border-color: var(--accent);
   transform: translateY(-1px);
+}
+
+/* WhatsApp em seção escura: contorno claro, como o secundário.
+   Sem isto ele ficava #1A1A1A sobre seção #1A1A1A e sumia. Fica discreto
+   de propósito: o CTA principal da página de contato é o do formulário. */
+.dark-section .btn--whatsapp {
+  background-color: transparent;
+  border-color: rgba(240, 237, 232, 0.35);
+  color: rgba(240, 237, 232, 0.9);
+}
+
+.dark-section .btn--whatsapp:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #1A1A1A;
 }
 
 .btn--full { width: 100%; }
@@ -1310,7 +1339,7 @@ body::after {
   padding: 14px 16px;
   background-color: #FFFFFF;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 6px;
   color: var(--text);
   transition: border-color var(--transition), background-color var(--transition);
   outline: none;
@@ -1330,6 +1359,19 @@ body::after {
 .form-group textarea {
   resize: vertical;
   min-height: 120px;
+}
+
+/* Mensagem de retorno do formulário: mesma caixa nas duas páginas
+   (a home trazia o estilo embutido; aqui ele vale também na página de
+   contato, onde o fundo escuro deixava o aviso quase invisível) */
+#form-feedback {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  text-align: center;
+  background-color: rgba(212, 135, 109, 0.12);
+  color: var(--accent);
 }
 
 .contato__form-note {
@@ -1757,7 +1799,7 @@ body::after {
   padding: 14px 16px;
   background-color: #FFFFFF;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 6px;
   color: var(--text);
   transition: border-color var(--transition), background-color var(--transition);
   outline: none;
