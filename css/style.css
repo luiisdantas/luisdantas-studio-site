@@ -2771,3 +2771,35 @@ body::after {
   gap: 20px;
   margin-bottom: 44px;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   HOME - textos maiores (só o index.html: <body class="home">)
+   ═══════════════════════════════════════════════════════════════ */
+.home .section-label { font-size: 0.8rem; }
+
+.home .section-title {
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.home .section-description {
+  font-size: 1.15rem;
+  max-width: 700px;
+}
+
+.home .hero__subtitle {
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  max-width: 600px;
+}
+
+.home .dores__list li { font-size: 1.1rem; }
+
+.home .dores__transition { font-size: clamp(1.5rem, 3.6vw, 2.25rem); }
+
+.home .service-card__title,
+.home .processo__step-title,
+.home .manifesto__card h3 { font-size: 1.25rem; }
+
+.home .service-card__text,
+.home .processo__step-body,
+.home .manifesto__card p { font-size: 1.02rem; }
