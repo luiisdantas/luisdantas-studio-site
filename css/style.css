@@ -79,6 +79,14 @@
   --radius: 8px;
   --radius-lg: 16px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Entradas (estilo exppers): curva e desfoque compartilhados */
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-blur: 8px;
+}
+
+@media (max-width: 767px) {
+  :root { --reveal-blur: 4px; }
 }
 
 /* ── Reset ───────────────────────────────────────────────────── */
@@ -318,83 +326,95 @@ button {
    ANIMATIONS
    ═══════════════════════════════════════════════════════════════ */
 
-/* Fade reveal - for blocks, paragraphs, cards.
-   Entrada via animation (não transition): componentes com transition
-   própria de hover (cards, steps) não conseguem sobrescrever a entrada,
-   e o hover volta a funcionar normalmente assim que a animação termina. */
+/* Entrada dos blocos (estilo exppers): sobem 32px com um desfoque leve e
+   clareiam devagar. Usa animation (não transition) para o hover dos cards
+   continuar livre; o filter só existe durante a entrada, então nenhuma
+   camada fica ativa depois que o bloco aparece. */
 .reveal { opacity: 0; }
 
 .reveal.visible {
   opacity: 1;
-  animation: revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: revealUp 0.9s var(--ease-reveal) backwards;
 }
 
 @keyframes revealUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(32px) scale(0.985);
+    filter: blur(var(--reveal-blur));
   }
 }
 
-.reveal--d1.visible { animation-delay: 0.06s; }
-.reveal--d2.visible { animation-delay: 0.12s; }
-.reveal--d3.visible { animation-delay: 0.18s; }
-.reveal--d4.visible { animation-delay: 0.24s; }
-.reveal--d5.visible { animation-delay: 0.3s; }
+.reveal--d1.visible { animation-delay: 0.1s; }
+.reveal--d2.visible { animation-delay: 0.2s; }
+.reveal--d3.visible { animation-delay: 0.3s; }
+.reveal--d4.visible { animation-delay: 0.4s; }
+.reveal--d5.visible { animation-delay: 0.5s; }
 
-/* Hero & page-heroes - visíveis desde o primeiro quadro (o LCP não espera
-   JS nem opacidade). Entrada curta só com transform, em CSS puro, e tudo
-   termina em 0,4 s. */
+/* texto de apoio logo abaixo de um título: espera o título ser lido */
+.section-title + .section-description.visible { animation-delay: 0.4s; }
+
+/* Hero & page-heroes - o texto já está na tela no primeiro quadro (sem
+   opacity 0, para o LCP não esperar) e entra "ganhando foco": sobe e
+   perde o desfoque, uma frase de cada vez. */
 .reveal--load {
-  animation: heroIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: heroIn 1s var(--ease-reveal) backwards;
 }
 
-.reveal--load:nth-child(2) { animation-delay: 0.03s; }
-.reveal--load:nth-child(3) { animation-delay: 0.06s; }
-.reveal--load:nth-child(4) { animation-delay: 0.08s; }
+.reveal--load:nth-child(2) { animation-delay: 0.12s; }
+.reveal--load:nth-child(3) { animation-delay: 0.6s; }
+.reveal--load:nth-child(4) { animation-delay: 0.9s; }
 
 @keyframes heroIn {
-  from { transform: translateY(12px); }
+  from {
+    transform: translateY(28px);
+    filter: blur(var(--reveal-blur));
+  }
 }
 
-/* no hero, as linhas do título já começam no lugar (sem máscara) */
+/* no hero, as linhas do título já começam no lugar (a animação é do bloco) */
 .reveal--load .line-mask__inner {
+  opacity: 1;
   transform: none;
+  filter: none;
   transition: none;
 }
 
-/* Mask wipe - clip-path reveal for section titles */
-.mask-wipe {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* Títulos de seção: mesma entrada dos blocos, um pouco mais lenta */
+.mask-wipe { opacity: 0; }
 
 .mask-wipe.visible {
-  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+  animation: revealUp 1s var(--ease-reveal) 0.12s backwards;
 }
 
-.mask-wipe--d1 { transition-delay: 0.08s; }
-.mask-wipe--d2 { transition-delay: 0.16s; }
+.mask-wipe--d1.visible { animation-delay: 0.27s; }
+.mask-wipe--d2.visible { animation-delay: 0.42s; }
 
-/* Line mask - per-line reveal for hero & manifesto headings */
+/* Line mask - uma frase por vez (manifesto e títulos do topo): cada linha
+   sobe e ganha foco, com folga para ser lida antes de a próxima entrar */
 .line-mask {
   display: block;
-  overflow: hidden;
   padding-bottom: 0.06em;
 }
 
 .line-mask__inner {
   display: block;
-  transform: translateY(110%);
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(var(--reveal-blur));
+  transition: opacity 1s var(--ease-reveal), transform 1s var(--ease-reveal), filter 1s var(--ease-reveal);
+  transition-delay: 0.1s;
 }
 
-.line-mask--d1 .line-mask__inner { transition-delay: 0.07s; }
-.line-mask--d2 .line-mask__inner { transition-delay: 0.14s; }
-.line-mask--d3 .line-mask__inner { transition-delay: 0.21s; }
+.line-mask--d1 .line-mask__inner { transition-delay: 0.65s; }
+.line-mask--d2 .line-mask__inner { transition-delay: 1.2s; }
+.line-mask--d3 .line-mask__inner { transition-delay: 1.75s; }
 
 .line-mask-parent.visible .line-mask__inner {
+  opacity: 1;
   transform: translateY(0);
+  filter: none;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -441,7 +461,7 @@ body::after {
   .line-mask__inner {
     opacity: 1 !important;
     transform: none !important;
-    clip-path: none !important;
+    filter: none !important;
     transition: none !important;
     animation: none !important;
   }

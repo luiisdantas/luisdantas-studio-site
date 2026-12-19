@@ -15,18 +15,35 @@ function initRevealAnimations() {
 
   if (!targets.length) return;
 
+  /* Manifesto: os 3 cards só entram depois que a frase terminou de aparecer
+     (2,2 s depois de ela começar), para dar tempo de ler antes. */
+  let cardsReadyAt = 0;
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+
+      if (el.classList.contains('manifesto__headline')) {
+        cardsReadyAt = performance.now() + 2200;
+      }
+
+      const wait = el.closest('.manifesto__cards')
+        ? Math.max(0, cardsReadyAt - performance.now())
+        : 0;
+
+      if (wait > 0) {
+        setTimeout(() => el.classList.add('visible'), wait);
+      } else {
+        el.classList.add('visible');
       }
     });
   }, {
-    /* threshold 0: elementos com clip-path (mask-wipe) reportam
-       intersectionRatio 0 mesmo na viewport - threshold > 0 nunca dispara */
+    /* threshold 0 + margem de 10% da altura da tela: o bloco só começa a
+       animar depois de subir um pouco na tela, para a entrada ser vista */
     threshold: 0,
-    rootMargin: '0px 0px -32px 0px'
+    rootMargin: '0px 0px -10% 0px'
   });
 
   targets.forEach((el) => observer.observe(el));
