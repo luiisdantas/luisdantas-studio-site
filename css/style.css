@@ -621,12 +621,17 @@ body::after {
   letter-spacing: 0.02em;
 }
 
+/* Fundo terracota pede texto escuro: branco sobre terracota dava 2,8:1 e
+   reprovava no criterio de contraste. Precisa de !important porque a cor
+   base do CTA tambem e !important. */
 .header__link--cta:hover {
   background-color: var(--accent);
+  color: #1A1A1A !important;
 }
 
 .header--dark .header__link--cta {
   background-color: var(--accent);
+  color: #1A1A1A !important;
 }
 
 .header--dark .header__link--cta:hover {
