@@ -62,8 +62,11 @@ function initHeaderScroll() {
   sentinel.style.cssText = 'position:absolute;top:60px;left:0;width:1px;height:1px;pointer-events:none;';
   document.body.prepend(sentinel);
 
-  new IntersectionObserver(([entry]) => {
-    header.classList.toggle('scrolled', !entry.isIntersecting);
+  new IntersectionObserver((entries) => {
+    /* numa rolagem rápida podem chegar vários registros juntos:
+       o estado atual é sempre o último */
+    const { isIntersecting } = entries[entries.length - 1];
+    header.classList.toggle('scrolled', !isIntersecting);
   }).observe(sentinel);
 }
 

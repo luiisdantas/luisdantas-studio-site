@@ -39,8 +39,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="../css/style.css?v=10">
-  <link rel="stylesheet" href="../css/case-study.css?v=7">
+  <link rel="stylesheet" href="../css/style.css?v=11">
+  <link rel="stylesheet" href="../css/case-study.css?v=8">
 
   <!-- Breadcrumb Schema -->
   <script type="application/ld+json">
@@ -75,7 +75,7 @@
   <!-- ════════════════════════════════════════ -->
   <!-- HEADER                                  -->
   <!-- ════════════════════════════════════════ -->
-  <header class="header header--dark scrolled" id="header">
+  <header class="header header--dark" id="header">
     <div class="container header__inner">
       <a href="/" class="header__logo" aria-label="luisdantas.studio">
         <img src="/assets/images/brand/logo-tipografia-escura.svg" alt="luisdantas.studio" class="header__logo-img header__logo-img--on-dark" width="141" height="22">
@@ -102,9 +102,6 @@
   <!-- CASE HERO                               -->
   <!-- ════════════════════════════════════════ -->
   <section class="case-hero">
-    <div class="case-hero__cover">
-      <img src="../assets/images/cases/life-personal-estudio/home-shot.jpg" alt="Life Personal Estúdio: home do site institucional" loading="eager">
-    </div>
     <div class="container">
       <div class="case-hero__content">
         <a href="/cases" class="case-hero__back">
@@ -280,7 +277,7 @@
     <div class="container case-nav__inner">
       <a href="/cases/studio-priscila-sabadin" class="case-nav__item case-nav__item--prev">
         <span class="case-nav__dir">← Projeto anterior</span>
-        <span class="case-nav__label">Identidade Visual + Parceria</span>
+        <span class="case-nav__label">Branding Completo</span>
         <strong class="case-nav__title">Studio Priscila Sabadin</strong>
       </a>
       <a href="/cases/luis-bernardelli" class="case-nav__item case-nav__item--next">
@@ -321,7 +318,7 @@
     </div>
   </footer>
 
-  <script defer src="../js/main.js?v=6"></script>
+  <script defer src="../js/main.js?v=7"></script>
 
   <!-- Carregamento sob demanda do site ao vivo -->
   <script>
@@ -377,6 +374,17 @@
         if (badge) badge.remove();
         return;
       }
+
+      /* O site é desenhado sempre com 1280px, como num notebook, e reduzido
+         para caber na moldura. Na largura real dela, o botão "Aula
+         experimental" do menu encostava no link Contato. */
+      var LIVE_WIDTH = 1280;
+      function fit() {
+        viewport.style.setProperty('--live-scale', viewport.clientWidth / LIVE_WIDTH);
+      }
+      fit();
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(viewport);
+      else window.addEventListener('resize', fit);
 
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {

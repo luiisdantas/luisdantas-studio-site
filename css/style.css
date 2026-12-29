@@ -537,6 +537,9 @@ body::after {
   background-color: #0C0C10; /* mesmo tom que o 0.92 tinha sobre as seções escuras */
   border-bottom-color: rgba(255, 255, 255, 0.05);
   box-shadow: none;
+  /* escurece na hora: na transição de 0,3s o conteúdo claro aparecia atrás
+     dos links. Ao voltar para o topo, continua suave (.header). */
+  transition: none;
 }
 
 .header__inner {
@@ -1193,89 +1196,6 @@ body::after {
   margin-top: 60px;
   position: relative;
   z-index: 1;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   SOBRE  (light section)
-   ═══════════════════════════════════════════════════════════════ */
-.sobre {
-  padding: 96px 0;
-  background-color: var(--bg);
-}
-
-.sobre__inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 52px;
-  align-items: flex-start;
-}
-
-@media (min-width: 768px) {
-  .sobre__inner { grid-template-columns: auto 1fr; gap: 72px; }
-}
-
-.sobre__photo {
-  display: flex;
-  justify-content: center;
-}
-
-.sobre__placeholder {
-  width: 200px;
-  height: 260px;
-  background: linear-gradient(145deg, var(--accent), var(--accent-light));
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-@media (min-width: 768px) {
-  .sobre__placeholder { width: 260px; height: 340px; }
-}
-
-.sobre__placeholder span {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 4rem;
-  color: rgba(255, 255, 255, 0.22);
-  letter-spacing: -0.03em;
-}
-
-@media (min-width: 768px) {
-  .sobre__placeholder span { font-size: 5rem; }
-}
-
-.sobre__content .section-label {
-  margin-bottom: 12px;
-}
-
-.sobre__content .section-title {
-  margin-bottom: 28px;
-}
-
-.sobre__content p {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--text-body);
-  margin-bottom: 18px;
-}
-
-.sobre__content p:last-of-type {
-  margin-bottom: 28px;
-}
-
-.sobre__content strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.sobre__cta {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2471,8 +2391,9 @@ body::after {
 /* ═══════════════════════════════════════════════════════════════
    SOBRE PAGE
    ═══════════════════════════════════════════════════════════════ */
+/* sem padding embaixo: a seção seguinte tem o mesmo fundo e já traz o dela */
 .sobre-origem {
-  padding: 80px 0;
+  padding: 80px 0 0;
   background-color: var(--bg);
 }
 
@@ -2488,98 +2409,6 @@ body::after {
 }
 
 .sobre-origem__text p:last-child { margin-bottom: 0; }
-
-.sobre-apresentacao {
-  padding: 80px 0;
-  background-color: var(--bg-alt);
-}
-
-.sobre-apresentacao__inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .sobre-apresentacao__inner {
-    grid-template-columns: 280px 1fr;
-    gap: 72px;
-  }
-}
-
-.sobre-apresentacao__photo {
-  width: 100%;
-  max-width: 280px;
-  aspect-ratio: 1;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background-color: var(--border);
-  margin: 0 auto;
-}
-
-@media (min-width: 768px) {
-  .sobre-apresentacao__photo { margin: 0; }
-}
-
-.sobre-apresentacao__placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #e8e4de 0%, #d8d3cc 100%);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 3rem;
-  color: rgba(26, 26, 26, 0.25);
-  letter-spacing: -0.02em;
-}
-
-.sobre-apresentacao__name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.75rem;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-}
-
-.sobre-apresentacao__role {
-  font-size: 0.88rem;
-  color: var(--accent);
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-
-.sobre-apresentacao__location {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 20px;
-}
-
-.sobre-apresentacao__bio {
-  font-size: 0.98rem;
-  line-height: 1.75;
-  color: var(--text-body);
-  margin-bottom: 24px;
-}
-
-.sobre-apresentacao__social {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.sobre-apresentacao__social a {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-  transition: opacity var(--transition);
-}
-
-.sobre-apresentacao__social a:hover { opacity: 0.7; }
 
 .filosofia-section {
   padding: 80px 0;

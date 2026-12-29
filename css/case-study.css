@@ -2,35 +2,6 @@
    Case Study Pages - Styles
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── Header Dark Variant (for case pages) ───────────────────── */
-.header--dark .header__logo,
-.header--dark .header__link {
-  color: var(--white);
-}
-
-.header--dark .header__link:hover,
-.header--dark .header__link.active {
-  color: var(--accent-light);
-}
-
-.header--dark .header__menu-btn span {
-  background-color: var(--white);
-}
-
-.header--dark.scrolled .header__logo,
-.header--dark.scrolled .header__link {
-  color: var(--text-body);
-}
-
-.header--dark.scrolled .header__link:hover,
-.header--dark.scrolled .header__link.active {
-  color: var(--text);
-}
-
-.header--dark.scrolled .header__menu-btn span {
-  background-color: var(--text);
-}
-
 /* ═══════════════════════════════════════════════════════════════
    CASE HERO
    ═══════════════════════════════════════════════════════════════ */
@@ -616,6 +587,7 @@
 /* Viewport: placeholder + iframe sobreposto */
 .browser-frame__viewport {
   position: relative;
+  overflow: hidden;
   width: 100%;
   aspect-ratio: 4 / 3;
   background: var(--bg-alt);
@@ -635,11 +607,15 @@
   display: block;
 }
 
+/* 1280x800 reduzido por --live-scale (definido no JS da página) */
 .browser-frame__iframe {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  transform: scale(var(--live-scale, 1));
+  transform-origin: 0 0;
   border: 0;
   display: block;
   opacity: 0;
