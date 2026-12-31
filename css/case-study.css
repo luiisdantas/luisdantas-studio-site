@@ -23,6 +23,50 @@
   display: block;
 }
 
+/* Abertura em vídeo: deixa o nome do projeto à vista logo abaixo.
+   Os 43vw impedem que telas muito largas cortem o logo. */
+.case-hero__cover--video { position: relative; }
+
+.case-hero__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: max(72vh, 43vw);
+  max-height: max(72svh, 43vw);
+  object-fit: cover;
+}
+
+.case-hero__video-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(26, 26, 26, 0.72);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.case-hero__video-btn[hidden] { display: none; }
+.case-hero__video-btn:hover { background-color: var(--text); }
+.case-hero__video-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.case-hero__video-btn svg { display: none; }
+.case-hero__video-btn[data-state="playing"] .icon-pause,
+.case-hero__video-btn[data-state="paused"] .icon-play,
+.case-hero__video-btn[data-state="ended"] .icon-replay { display: block; }
+
+@media (max-width: 767px) {
+  .case-hero__video-btn { right: 10px; bottom: 10px; }
+}
+
 .case-hero__placeholder {
   width: 100%;
   min-height: 320px;
@@ -385,6 +429,29 @@
   border-radius: var(--radius);
 }
 
+/* Pranchas de apresentação: ocupam a largura toda, encostadas uma na outra.
+   Sem .reveal: desfocar imagem de tela cheia trava a rolagem. A cor de fundo
+   de cada uma (no style) aparece enquanto a imagem carrega. */
+.case-board { overflow: hidden; }
+
+.case-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* duas pranchas lado a lado */
+.case-board--pair { display: grid; }
+
+.case-board--pair img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .case-board--pair { grid-template-columns: 1fr 1fr; }
+}
+
 /* ═══════════════════════════════════════════════════════════════
    DELIVERABLES
    ═══════════════════════════════════════════════════════════════ */
@@ -484,16 +551,22 @@
   flex-wrap: wrap;
 }
 
-/* CTA - cor de destaque do case (dourado The Golden Grill) */
+/* CTA - cor de destaque do case. O padrão é o dourado do The Golden Grill;
+   cada página troca com style="--case-accent: ...; --case-accent-hover: ..." */
+.case-cta {
+  --case-accent: #D4A437;
+  --case-accent-hover: #E8B84B;
+}
+
 .case-cta .btn--primary {
-  background-color: #D4A437;
-  border-color: #D4A437;
+  background-color: var(--case-accent);
+  border-color: var(--case-accent);
   color: #1A1A1A;
 }
 
 .case-cta .btn--primary:hover {
-  background-color: #E8B84B;
-  border-color: #E8B84B;
+  background-color: var(--case-accent-hover);
+  border-color: var(--case-accent-hover);
   color: #1A1A1A;
 }
 
@@ -503,8 +576,8 @@
 }
 
 .case-cta .btn--secondary:hover {
-  background-color: #D4A437;
-  border-color: #D4A437;
+  background-color: var(--case-accent);
+  border-color: var(--case-accent);
   color: #1A1A1A;
 }
 
