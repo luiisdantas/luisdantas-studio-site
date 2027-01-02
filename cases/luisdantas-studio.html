@@ -36,7 +36,7 @@
   <!-- Styles -->
   <link rel="preload" href="/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=11">
-  <link rel="stylesheet" href="/css/case-study.css?v=9">
+  <link rel="stylesheet" href="/css/case-study.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -93,18 +93,20 @@
 
   <!-- CASE HERO -->
   <section class="case-hero">
-    <div class="case-hero__cover case-hero__cover--video" style="background-color: #EADBD0;">
-      <video class="case-hero__video" width="1600" height="900" autoplay muted playsinline preload="auto"
-             poster="/assets/images/cases/luisdantas-studio/abertura-inicio.webp" data-final-frame="/assets/images/cases/luisdantas-studio/abertura-fim.webp"
-             aria-label="Animação: um fio emaranhado é puxado, vira a letra L e o D preto se forma em volta, com o nome luisdantas.studio embaixo">
-        <source src="/assets/images/cases/luisdantas-studio/abertura-1600.mp4" type="video/mp4" media="(max-width: 900px)">
-        <source src="/assets/images/cases/luisdantas-studio/abertura-1920.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="case-hero__video-btn" data-state="playing" aria-label="Pausar animação" hidden>
-        <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-        <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.3-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>
-        <svg class="icon-replay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
-      </button>
+    <div class="container">
+      <div class="case-hero__cover case-hero__cover--video" style="background-color: #EADBD0;">
+        <video class="case-hero__video" width="1600" height="900" autoplay muted playsinline preload="auto"
+               poster="/assets/images/cases/luisdantas-studio/abertura-inicio.webp" data-final-frame="/assets/images/cases/luisdantas-studio/abertura-fim.webp"
+               aria-label="Animação: um fio emaranhado é puxado, vira a letra L e o D preto se forma em volta, com o nome luisdantas.studio embaixo">
+          <source src="/assets/images/cases/luisdantas-studio/abertura-1600.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="/assets/images/cases/luisdantas-studio/abertura-1920.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="case-hero__video-btn" data-state="playing" aria-label="Pausar animação" hidden>
+          <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.3-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>
+          <svg class="icon-replay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+        </button>
+      </div>
     </div>
     <div class="container">
       <div class="case-hero__content">
@@ -139,7 +141,7 @@
   </section>
 
   <!-- 01 A IDEIA -->
-  <section class="case-section">
+  <section class="case-section case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -154,24 +156,28 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #C2A08E;">
-    <img src="/assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-900.webp 900w, /assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-1600.webp 1600w, /assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1120" alt="Símbolo em 3D: fio terracota sai de um emaranhado, entra no D preto, vira o L e sai pela direita" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #984E39;">
-    <img src="/assets/images/cases/luisdantas-studio/03-emaranhado-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/03-emaranhado-900.webp 900w, /assets/images/cases/luisdantas-studio/03-emaranhado-1600.webp 1600w, /assets/images/cases/luisdantas-studio/03-emaranhado-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1040" alt="Frase &quot;Quem me procura chega com um emaranhado&quot; sobre terracota, com um fio desenhado" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #C9C3BF;">
-    <img src="/assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-900.webp 900w, /assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-1600.webp 1600w, /assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1120" alt="Construção da marca: a letra D mais a letra L em traço de pena formam o símbolo" loading="lazy" decoding="async">
+  <section class="case-boards">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #C2A08E;">
+        <img src="/assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-900.webp 900w, /assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-1600.webp 1600w, /assets/images/cases/luisdantas-studio/02-o-fio-que-acha-o-caminho-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1120" alt="Símbolo em 3D: fio terracota sai de um emaranhado, entra no D preto, vira o L e sai pela direita" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #984E39;">
+        <img src="/assets/images/cases/luisdantas-studio/03-emaranhado-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/03-emaranhado-900.webp 900w, /assets/images/cases/luisdantas-studio/03-emaranhado-1600.webp 1600w, /assets/images/cases/luisdantas-studio/03-emaranhado-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1040" alt="Frase &quot;Quem me procura chega com um emaranhado&quot; sobre terracota, com um fio desenhado" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #C9C3BF;">
+        <img src="/assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-900.webp 900w, /assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-1600.webp 1600w, /assets/images/cases/luisdantas-studio/04-duas-letras-uma-ideia-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1120" alt="Construção da marca: a letra D mais a letra L em traço de pena formam o símbolo" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- 02 IDENTIDADE -->
-  <section class="case-section case-section--alt">
+  <section class="case-section case-section--alt case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -186,34 +192,38 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #4C4646;">
-    <img src="/assets/images/cases/luisdantas-studio/05-construcao-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/05-construcao-900.webp 900w, /assets/images/cases/luisdantas-studio/05-construcao-1600.webp 1600w, /assets/images/cases/luisdantas-studio/05-construcao-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1086" alt="Malha do símbolo com área de respiro de um quarto da altura do D e tamanho mínimo" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #987366;">
-    <img src="/assets/images/cases/luisdantas-studio/06-simbolo-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/06-simbolo-900.webp 900w, /assets/images/cases/luisdantas-studio/06-simbolo-1600.webp 1600w, /assets/images/cases/luisdantas-studio/06-simbolo-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1314" alt="Símbolo do studio em quatro versões de cor" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #E9E4DF;">
-    <img src="/assets/images/cases/luisdantas-studio/07-nome-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/07-nome-900.webp 900w, /assets/images/cases/luisdantas-studio/07-nome-1600.webp 1600w, /assets/images/cases/luisdantas-studio/07-nome-2400.webp 2400w"
-         sizes="100vw" width="1600" height="657" alt="Nome luisdantas.studio em desenho próprio" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #9F7B6F;">
-    <img src="/assets/images/cases/luisdantas-studio/08-cores-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/08-cores-900.webp 900w, /assets/images/cases/luisdantas-studio/08-cores-1600.webp 1600w, /assets/images/cases/luisdantas-studio/08-cores-2400.webp 2400w"
-         sizes="100vw" width="1600" height="971" alt="Paleta: preto suave #1A1A1A, off-white #FAFAFA, terracota #D4876D, terracota profunda #893924 e ocre #E8B07F" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #8D837B;">
-    <img src="/assets/images/cases/luisdantas-studio/09-tipografia-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/09-tipografia-900.webp 900w, /assets/images/cases/luisdantas-studio/09-tipografia-1600.webp 1600w, /assets/images/cases/luisdantas-studio/09-tipografia-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1000" alt="Tipografia: Instrument Sans com Fraunces e Anton com Bodoni Moda" loading="lazy" decoding="async">
+  <section class="case-boards case-boards--alt">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #4C4646;">
+        <img src="/assets/images/cases/luisdantas-studio/05-construcao-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/05-construcao-900.webp 900w, /assets/images/cases/luisdantas-studio/05-construcao-1600.webp 1600w, /assets/images/cases/luisdantas-studio/05-construcao-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1086" alt="Malha do símbolo com área de respiro de um quarto da altura do D e tamanho mínimo" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #987366;">
+        <img src="/assets/images/cases/luisdantas-studio/06-simbolo-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/06-simbolo-900.webp 900w, /assets/images/cases/luisdantas-studio/06-simbolo-1600.webp 1600w, /assets/images/cases/luisdantas-studio/06-simbolo-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1314" alt="Símbolo do studio em quatro versões de cor" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #E9E4DF;">
+        <img src="/assets/images/cases/luisdantas-studio/07-nome-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/07-nome-900.webp 900w, /assets/images/cases/luisdantas-studio/07-nome-1600.webp 1600w, /assets/images/cases/luisdantas-studio/07-nome-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="657" alt="Nome luisdantas.studio em desenho próprio" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #9F7B6F;">
+        <img src="/assets/images/cases/luisdantas-studio/08-cores-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/08-cores-900.webp 900w, /assets/images/cases/luisdantas-studio/08-cores-1600.webp 1600w, /assets/images/cases/luisdantas-studio/08-cores-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="971" alt="Paleta: preto suave #1A1A1A, off-white #FAFAFA, terracota #D4876D, terracota profunda #893924 e ocre #E8B07F" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #8D837B;">
+        <img src="/assets/images/cases/luisdantas-studio/09-tipografia-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/09-tipografia-900.webp 900w, /assets/images/cases/luisdantas-studio/09-tipografia-1600.webp 1600w, /assets/images/cases/luisdantas-studio/09-tipografia-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1000" alt="Tipografia: Instrument Sans com Fraunces e Anton com Bodoni Moda" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- 03 APLICAÇÕES -->
-  <section class="case-section">
+  <section class="case-section case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -228,27 +238,31 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #825D4F;">
-    <img src="/assets/images/cases/luisdantas-studio/10-cartao-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/10-cartao-900.webp 900w, /assets/images/cases/luisdantas-studio/10-cartao-1600.webp 1600w, /assets/images/cases/luisdantas-studio/10-cartao-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1000" alt="Cartões de visita pretos e claros sobre terracota, com sombra de janela" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #AB8D7E;">
-    <img src="/assets/images/cases/luisdantas-studio/11-pasta-de-proposta-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/11-pasta-de-proposta-900.webp 900w, /assets/images/cases/luisdantas-studio/11-pasta-de-proposta-1600.webp 1600w, /assets/images/cases/luisdantas-studio/11-pasta-de-proposta-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1120" alt="Pasta de proposta aberta, com a proposta de projeto e o cartão no bolso" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board case-board--pair">
-    <div style="background-color: #854D3A;"><img src="/assets/images/cases/luisdantas-studio/12-camiseta-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/12-camiseta-900.webp 900w, /assets/images/cases/luisdantas-studio/12-camiseta-1600.webp 1600w, /assets/images/cases/luisdantas-studio/12-camiseta-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="1200" alt="Camiseta preta larga com o símbolo pequeno no peito" loading="lazy" decoding="async"></div>
-    <div style="background-color: #49312B;"><img src="/assets/images/cases/luisdantas-studio/13-camiseta-detalhe-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/13-camiseta-detalhe-900.webp 900w, /assets/images/cases/luisdantas-studio/13-camiseta-detalhe-1600.webp 1600w, /assets/images/cases/luisdantas-studio/13-camiseta-detalhe-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="1120" alt="Detalhe do símbolo estampado na camiseta" loading="lazy" decoding="async"></div>
+  <section class="case-boards">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #825D4F;">
+        <img src="/assets/images/cases/luisdantas-studio/10-cartao-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/10-cartao-900.webp 900w, /assets/images/cases/luisdantas-studio/10-cartao-1600.webp 1600w, /assets/images/cases/luisdantas-studio/10-cartao-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1000" alt="Cartões de visita pretos e claros sobre terracota, com sombra de janela" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #AB8D7E;">
+        <img src="/assets/images/cases/luisdantas-studio/11-pasta-de-proposta-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/11-pasta-de-proposta-900.webp 900w, /assets/images/cases/luisdantas-studio/11-pasta-de-proposta-1600.webp 1600w, /assets/images/cases/luisdantas-studio/11-pasta-de-proposta-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1120" alt="Pasta de proposta aberta, com a proposta de projeto e o cartão no bolso" loading="lazy" decoding="async">
+      </div>
+      <div class="case-boards__pair">
+        <div class="case-board" style="background-color: #854D3A;"><img src="/assets/images/cases/luisdantas-studio/12-camiseta-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/12-camiseta-900.webp 900w, /assets/images/cases/luisdantas-studio/12-camiseta-1600.webp 1600w, /assets/images/cases/luisdantas-studio/12-camiseta-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="1200" alt="Camiseta preta larga com o símbolo pequeno no peito" loading="lazy" decoding="async"></div>
+        <div class="case-board" style="background-color: #49312B;"><img src="/assets/images/cases/luisdantas-studio/13-camiseta-detalhe-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/13-camiseta-detalhe-900.webp 900w, /assets/images/cases/luisdantas-studio/13-camiseta-detalhe-1600.webp 1600w, /assets/images/cases/luisdantas-studio/13-camiseta-detalhe-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="1120" alt="Detalhe do símbolo estampado na camiseta" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 04 CAMPANHA -->
-  <section class="case-section case-section--alt">
+  <section class="case-section case-section--alt case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -263,32 +277,36 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #9B553E;">
-    <img src="/assets/images/cases/luisdantas-studio/14-campanha-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/14-campanha-900.webp 900w, /assets/images/cases/luisdantas-studio/14-campanha-1600.webp 1600w, /assets/images/cases/luisdantas-studio/14-campanha-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1143" alt="Abertura da campanha: &quot;E se o fio fosse pra rua?&quot;" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #796F58;">
-    <img src="/assets/images/cases/luisdantas-studio/15-outdoor-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/15-outdoor-900.webp 900w, /assets/images/cases/luisdantas-studio/15-outdoor-1600.webp 1600w, /assets/images/cases/luisdantas-studio/15-outdoor-2400.webp 2400w"
-         sizes="100vw" width="1600" height="999" alt="Outdoor com a frase &quot;Ache o fio.&quot; ao fim da tarde" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board case-board--pair">
-    <div style="background-color: #493125;"><img src="/assets/images/cases/luisdantas-studio/16-ponto-de-onibus-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/16-ponto-de-onibus-900.webp 900w, /assets/images/cases/luisdantas-studio/16-ponto-de-onibus-1600.webp 1600w, /assets/images/cases/luisdantas-studio/16-ponto-de-onibus-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="1705" alt="Painel iluminado em ponto de ônibus à noite: &quot;Sua marca está por um fio?&quot;" loading="lazy" decoding="async"></div>
-    <div style="background-color: #755A51;"><img src="/assets/images/cases/luisdantas-studio/17-painel-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/17-painel-900.webp 900w, /assets/images/cases/luisdantas-studio/17-painel-1600.webp 1600w, /assets/images/cases/luisdantas-studio/17-painel-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="947" alt="Painel em muro de tijolo: &quot;A marca começa antes do desenho.&quot;" loading="lazy" decoding="async"></div>
-  </section>
-  <section class="case-board" style="background-color: #977460;">
-    <img src="/assets/images/cases/luisdantas-studio/18-lambe-lambe-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/18-lambe-lambe-900.webp 900w, /assets/images/cases/luisdantas-studio/18-lambe-lambe-1600.webp 1600w, /assets/images/cases/luisdantas-studio/18-lambe-lambe-2400.webp 2400w"
-         sizes="100vw" width="1600" height="900" alt="Oito cartazes lambe-lambe formam o símbolo gigante: &quot;Puxa o fio.&quot;" loading="lazy" decoding="async">
+  <section class="case-boards case-boards--alt">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #9B553E;">
+        <img src="/assets/images/cases/luisdantas-studio/14-campanha-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/14-campanha-900.webp 900w, /assets/images/cases/luisdantas-studio/14-campanha-1600.webp 1600w, /assets/images/cases/luisdantas-studio/14-campanha-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1143" alt="Abertura da campanha: &quot;E se o fio fosse pra rua?&quot;" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #796F58;">
+        <img src="/assets/images/cases/luisdantas-studio/15-outdoor-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/15-outdoor-900.webp 900w, /assets/images/cases/luisdantas-studio/15-outdoor-1600.webp 1600w, /assets/images/cases/luisdantas-studio/15-outdoor-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="999" alt="Outdoor com a frase &quot;Ache o fio.&quot; ao fim da tarde" loading="lazy" decoding="async">
+      </div>
+      <div class="case-boards__pair">
+        <div class="case-board" style="background-color: #493125;"><img src="/assets/images/cases/luisdantas-studio/16-ponto-de-onibus-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/16-ponto-de-onibus-900.webp 900w, /assets/images/cases/luisdantas-studio/16-ponto-de-onibus-1600.webp 1600w, /assets/images/cases/luisdantas-studio/16-ponto-de-onibus-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="1705" alt="Painel iluminado em ponto de ônibus à noite: &quot;Sua marca está por um fio?&quot;" loading="lazy" decoding="async"></div>
+        <div class="case-board" style="background-color: #755A51;"><img src="/assets/images/cases/luisdantas-studio/17-painel-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/17-painel-900.webp 900w, /assets/images/cases/luisdantas-studio/17-painel-1600.webp 1600w, /assets/images/cases/luisdantas-studio/17-painel-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="947" alt="Painel em muro de tijolo: &quot;A marca começa antes do desenho.&quot;" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="case-board" style="background-color: #977460;">
+        <img src="/assets/images/cases/luisdantas-studio/18-lambe-lambe-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/18-lambe-lambe-900.webp 900w, /assets/images/cases/luisdantas-studio/18-lambe-lambe-1600.webp 1600w, /assets/images/cases/luisdantas-studio/18-lambe-lambe-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="900" alt="Oito cartazes lambe-lambe formam o símbolo gigante: &quot;Puxa o fio.&quot;" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- 05 INSTAGRAM -->
-  <section class="case-section">
+  <section class="case-section case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -303,25 +321,29 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #C7B9B1;">
-    <img src="/assets/images/cases/luisdantas-studio/19-feed-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/19-feed-900.webp 900w, /assets/images/cases/luisdantas-studio/19-feed-1600.webp 1600w, /assets/images/cases/luisdantas-studio/19-feed-2400.webp 2400w"
-         sizes="100vw" width="1600" height="914" alt="Frase &quot;No feed, eu ensino, opino e dou risada&quot; com dois posts do studio" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #99786E;">
-    <img src="/assets/images/cases/luisdantas-studio/20-instagram-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/20-instagram-900.webp 900w, /assets/images/cases/luisdantas-studio/20-instagram-1600.webp 1600w, /assets/images/cases/luisdantas-studio/20-instagram-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1120" alt="Três celulares com post, perfil e story do studio" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #91766A;">
-    <img src="/assets/images/cases/luisdantas-studio/21-posts-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/21-posts-900.webp 900w, /assets/images/cases/luisdantas-studio/21-posts-1600.webp 1600w, /assets/images/cases/luisdantas-studio/21-posts-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1314" alt="Mural com os posts do studio" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #332F2A;">
-    <img src="/assets/images/cases/luisdantas-studio/22-fechamento-1600.webp"
-         srcset="/assets/images/cases/luisdantas-studio/22-fechamento-900.webp 900w, /assets/images/cases/luisdantas-studio/22-fechamento-1600.webp 1600w, /assets/images/cases/luisdantas-studio/22-fechamento-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1000" alt="Fechamento: &quot;Qual é o fio da sua marca?&quot; com os contatos do studio" loading="lazy" decoding="async">
+  <section class="case-boards">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #C7B9B1;">
+        <img src="/assets/images/cases/luisdantas-studio/19-feed-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/19-feed-900.webp 900w, /assets/images/cases/luisdantas-studio/19-feed-1600.webp 1600w, /assets/images/cases/luisdantas-studio/19-feed-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="914" alt="Frase &quot;No feed, eu ensino, opino e dou risada&quot; com dois posts do studio" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #99786E;">
+        <img src="/assets/images/cases/luisdantas-studio/20-instagram-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/20-instagram-900.webp 900w, /assets/images/cases/luisdantas-studio/20-instagram-1600.webp 1600w, /assets/images/cases/luisdantas-studio/20-instagram-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1120" alt="Três celulares com post, perfil e story do studio" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #91766A;">
+        <img src="/assets/images/cases/luisdantas-studio/21-posts-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/21-posts-900.webp 900w, /assets/images/cases/luisdantas-studio/21-posts-1600.webp 1600w, /assets/images/cases/luisdantas-studio/21-posts-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1314" alt="Mural com os posts do studio" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #332F2A;">
+        <img src="/assets/images/cases/luisdantas-studio/22-fechamento-1600.webp"
+             srcset="/assets/images/cases/luisdantas-studio/22-fechamento-900.webp 900w, /assets/images/cases/luisdantas-studio/22-fechamento-1600.webp 1600w, /assets/images/cases/luisdantas-studio/22-fechamento-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1000" alt="Fechamento: &quot;Qual é o fio da sua marca?&quot; com os contatos do studio" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- CTA -->

@@ -12,9 +12,16 @@
   padding-top: var(--header-height);
 }
 
+/* Capa na mesma largura do texto, com respiro dos lados e acima */
 .case-hero__cover {
-  width: 100%;
+  margin-top: 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
   line-height: 0;
+}
+
+@media (min-width: 768px) {
+  .case-hero__cover { margin-top: 32px; }
 }
 
 .case-hero__cover img {
@@ -23,8 +30,7 @@
   display: block;
 }
 
-/* Abertura em vídeo: deixa o nome do projeto à vista logo abaixo.
-   Os 43vw impedem que telas muito largas cortem o logo. */
+/* Abertura em vídeo */
 .case-hero__cover--video { position: relative; }
 
 .case-hero__video {
@@ -32,8 +38,6 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  max-height: max(72vh, 43vw);
-  max-height: max(72svh, 43vw);
   object-fit: cover;
 }
 
@@ -191,6 +195,13 @@
   background-color: var(--bg-alt);
 }
 
+/* Texto seguido de imagens: aproxima os dois */
+.case-section--lead { padding-bottom: 40px; }
+
+@media (min-width: 768px) {
+  .case-section--lead { padding-bottom: 56px; }
+}
+
 /* Content block with label + content side by side */
 .case-block {
   display: grid;
@@ -261,7 +272,8 @@
   margin-top: 32px;
 }
 
-@media (min-width: 768px) {
+/* no tablet as três colunas ficavam estreitas e passavam da margem direita */
+@media (min-width: 1024px) {
   .case-pillars { grid-template-columns: repeat(3, 1fr); }
 }
 
@@ -295,16 +307,6 @@
    CASE IMAGES & GALLERY
    ═══════════════════════════════════════════════════════════════ */
 
-/* Full-width image */
-.case-image--full {
-  width: 100%;
-}
-
-.case-image--full img {
-  width: 100%;
-  display: block;
-}
-
 /* Image placeholders */
 .case-image__placeholder {
   width: 100%;
@@ -319,15 +321,6 @@
 
 @media (min-width: 768px) {
   .case-image__placeholder { min-height: 400px; }
-}
-
-.case-image--full .case-image__placeholder {
-  border-radius: 0;
-  min-height: 320px;
-}
-
-@media (min-width: 768px) {
-  .case-image--full .case-image__placeholder { min-height: 480px; }
 }
 
 .case-image__placeholder span {
@@ -355,14 +348,6 @@
 }
 
 /* Gallery grids */
-.case-gallery {
-  padding: 16px 0;
-}
-
-@media (min-width: 768px) {
-  .case-gallery { padding: 24px 0; }
-}
-
 .case-gallery__grid {
   display: grid;
   gap: 16px;
@@ -405,34 +390,26 @@
   aspect-ratio: 3 / 4;
 }
 
-.case-image--full img {
-  width: 100%;
-  display: block;
-  border-radius: 0;
+/* Imagens do projeto: mesma largura do texto, com respiro dos lados e entre
+   elas. O fundo repete o da seção de texto que vem antes (--alt). A cor no
+   style de cada prancha aparece enquanto a imagem carrega. */
+.case-boards {
+  padding-bottom: 80px;
+  background-color: var(--bg);
 }
 
-/* Contained image (for portrait/smaller images that shouldn't stretch fullwidth) */
-.case-image--contained {
-  padding: 24px 0;
+.case-boards--alt { background-color: var(--bg-alt); }
+
+.case-boards__list,
+.case-boards__pair {
+  display: grid;
+  gap: 16px;
 }
 
-@media (min-width: 768px) {
-  .case-image--contained { padding: 32px 0; }
-}
-
-.case-image--contained img {
-  display: block;
-  max-width: 480px;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
+.case-board {
   border-radius: var(--radius);
+  overflow: hidden;
 }
-
-/* Pranchas de apresentação: ocupam a largura toda, encostadas uma na outra.
-   Sem .reveal: desfocar imagem de tela cheia trava a rolagem. A cor de fundo
-   de cada uma (no style) aparece enquanto a imagem carrega. */
-.case-board { overflow: hidden; }
 
 .case-board img {
   display: block;
@@ -441,15 +418,23 @@
 }
 
 /* duas pranchas lado a lado */
-.case-board--pair { display: grid; }
-
-.case-board--pair img {
+.case-boards__pair img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
+/* imagem em pé: não precisa da largura toda */
+.case-board--narrow {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
 @media (min-width: 768px) {
-  .case-board--pair { grid-template-columns: 1fr 1fr; }
+  .case-boards { padding-bottom: 100px; }
+  .case-boards__list,
+  .case-boards__pair { gap: 24px; }
+  .case-boards__pair { grid-template-columns: 1fr 1fr; }
 }
 
 /* ═══════════════════════════════════════════════════════════════

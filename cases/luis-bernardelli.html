@@ -66,7 +66,7 @@ nav img{height:24px;opacity:.9}
 .nb{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--green),var(--navy3));width:0%;transition:width .2s}
 @media(max-width:768px){.nl{display:none}}
 section{min-height:100vh;padding:6rem 2rem 4rem;display:flex;align-items:center;justify-content:center;position:relative;overflow-y:visible;overflow-x:clip}
-.in{max-width:1060px;width:100%;margin:0 auto;overflow:visible}
+.in{max-width:1040px;width:100%;margin:0 auto;overflow:visible}
 .dk{background:var(--navy);color:var(--white)}
 .dk .sb{color:rgba(255,255,255,.6)}
 .gr{background:linear-gradient(135deg,var(--navy),var(--navy2),var(--navy3));color:var(--white)}
@@ -145,7 +145,7 @@ h2{font-family:var(--sf);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;mar
 
 /* ===== MOBILE RESPONSIVE ===== */
 @media(max-width:640px){
-section{padding:5rem 1.25rem 3rem;min-height:auto}
+section{padding:5rem 1.5rem 3rem;min-height:auto}
 .hl{width:90%;max-width:360px}
 .ht{font-size:1.1rem}
 .htx{font-size:.82rem;max-width:90%}
@@ -184,7 +184,7 @@ footer{padding:2rem 1.25rem}
 }
 
 @media(max-width:380px){
-section{padding:4.5rem 1rem 2.5rem}
+section{padding:4.5rem 1.5rem 2.5rem}
 .hl{width:92%}
 .lg{grid-template-columns:1fr !important}
 .pg{grid-template-columns:repeat(2,1fr)}
@@ -276,6 +276,10 @@ html{scroll-behavior:auto}
 
     /* First section: extra padding to clear our site header (64px) */
     section.hero { padding-top: calc(6rem + var(--header-height, 64px)) !important; }
+
+    /* Margem lateral igual à dos outros cases (48px no tablet, 80px no computador) */
+    @media (min-width: 768px) { section { padding-left: 48px !important; padding-right: 48px !important; } }
+    @media (min-width: 1024px) { section { padding-left: 80px !important; padding-right: 80px !important; } }
 
     /* Color swatch names: .sn inherits white from .dk section, fix contrast */
     .swi .sn { color: var(--navy) !important; }

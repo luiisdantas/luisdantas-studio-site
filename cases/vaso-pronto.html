@@ -36,7 +36,7 @@
   <!-- Styles -->
   <link rel="preload" href="/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=11">
-  <link rel="stylesheet" href="/css/case-study.css?v=9">
+  <link rel="stylesheet" href="/css/case-study.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -93,18 +93,20 @@
 
   <!-- CASE HERO -->
   <section class="case-hero">
-    <div class="case-hero__cover case-hero__cover--video" style="background-color: #F1E9DC;">
-      <video class="case-hero__video" width="1600" height="900" autoplay muted playsinline preload="auto"
-             poster="/assets/images/cases/vaso-pronto/abertura-inicio.webp" data-final-frame="/assets/images/cases/vaso-pronto/abertura-fim.webp"
-             aria-label="Animação: bolinhas de argila, manta, substrato e folha montam o vaso do logo da Vaso Pronto">
-        <source src="/assets/images/cases/vaso-pronto/abertura-1600.mp4" type="video/mp4" media="(max-width: 900px)">
-        <source src="/assets/images/cases/vaso-pronto/abertura-1920.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="case-hero__video-btn" data-state="playing" aria-label="Pausar animação" hidden>
-        <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-        <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.3-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>
-        <svg class="icon-replay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
-      </button>
+    <div class="container">
+      <div class="case-hero__cover case-hero__cover--video" style="background-color: #F1E9DC;">
+        <video class="case-hero__video" width="1600" height="900" autoplay muted playsinline preload="auto"
+               poster="/assets/images/cases/vaso-pronto/abertura-inicio.webp" data-final-frame="/assets/images/cases/vaso-pronto/abertura-fim.webp"
+               aria-label="Animação: bolinhas de argila, manta, substrato e folha montam o vaso do logo da Vaso Pronto">
+          <source src="/assets/images/cases/vaso-pronto/abertura-1600.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="/assets/images/cases/vaso-pronto/abertura-1920.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="case-hero__video-btn" data-state="playing" aria-label="Pausar animação" hidden>
+          <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.3-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>
+          <svg class="icon-replay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+        </button>
+      </div>
     </div>
     <div class="container">
       <div class="case-hero__content">
@@ -139,7 +141,7 @@
   </section>
 
   <!-- 01 A IDEIA -->
-  <section class="case-section">
+  <section class="case-section case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -154,27 +156,31 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #533924;">
-    <img src="/assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-900.webp 900w, /assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-1600.webp 1600w, /assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-2400.webp 2400w"
-         sizes="100vw" width="1600" height="949" alt="Frase &quot;Vaso vazio a gente não entrega&quot;, ao lado do vaso da marca com uma costela-de-adão" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board case-board--pair">
-    <div style="background-color: #CFC2AA;"><img src="/assets/images/cases/vaso-pronto/03-o-vaso-da-marca-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/03-o-vaso-da-marca-900.webp 900w, /assets/images/cases/vaso-pronto/03-o-vaso-da-marca-1600.webp 1600w, /assets/images/cases/vaso-pronto/03-o-vaso-da-marca-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="1200" alt="Vaso de cerâmica com as faixas e fendas do logo e uma costela-de-adão plantada" loading="lazy" decoding="async"></div>
-    <div style="background-color: #D3C5AA;"><img src="/assets/images/cases/vaso-pronto/04-montado-camada-por-camada-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/04-montado-camada-por-camada-900.webp 900w, /assets/images/cases/vaso-pronto/04-montado-camada-por-camada-1600.webp 1600w, /assets/images/cases/vaso-pronto/04-montado-camada-por-camada-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="1200" alt="Vaso cortado ao meio, com argila, manta, substrato e planta identificados" loading="lazy" decoding="async"></div>
-  </section>
-  <section class="case-board" style="background-color: #DDD0C3;">
-    <img src="/assets/images/cases/vaso-pronto/05-simbolo-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/05-simbolo-900.webp 900w, /assets/images/cases/vaso-pronto/05-simbolo-1600.webp 1600w, /assets/images/cases/vaso-pronto/05-simbolo-2400.webp 2400w"
-         sizes="100vw" width="1600" height="857" alt="Símbolo montado em quatro etapas: argila, manta, substrato e planta" loading="lazy" decoding="async">
+  <section class="case-boards">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #533924;">
+        <img src="/assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-900.webp 900w, /assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-1600.webp 1600w, /assets/images/cases/vaso-pronto/02-vaso-vazio-a-gente-nao-entrega-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="949" alt="Frase &quot;Vaso vazio a gente não entrega&quot;, ao lado do vaso da marca com uma costela-de-adão" loading="lazy" decoding="async">
+      </div>
+      <div class="case-boards__pair">
+        <div class="case-board" style="background-color: #CFC2AA;"><img src="/assets/images/cases/vaso-pronto/03-o-vaso-da-marca-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/03-o-vaso-da-marca-900.webp 900w, /assets/images/cases/vaso-pronto/03-o-vaso-da-marca-1600.webp 1600w, /assets/images/cases/vaso-pronto/03-o-vaso-da-marca-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="1200" alt="Vaso de cerâmica com as faixas e fendas do logo e uma costela-de-adão plantada" loading="lazy" decoding="async"></div>
+        <div class="case-board" style="background-color: #D3C5AA;"><img src="/assets/images/cases/vaso-pronto/04-montado-camada-por-camada-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/04-montado-camada-por-camada-900.webp 900w, /assets/images/cases/vaso-pronto/04-montado-camada-por-camada-1600.webp 1600w, /assets/images/cases/vaso-pronto/04-montado-camada-por-camada-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="1200" alt="Vaso cortado ao meio, com argila, manta, substrato e planta identificados" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="case-board" style="background-color: #DDD0C3;">
+        <img src="/assets/images/cases/vaso-pronto/05-simbolo-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/05-simbolo-900.webp 900w, /assets/images/cases/vaso-pronto/05-simbolo-1600.webp 1600w, /assets/images/cases/vaso-pronto/05-simbolo-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="857" alt="Símbolo montado em quatro etapas: argila, manta, substrato e planta" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- 02 IDENTIDADE -->
-  <section class="case-section case-section--alt">
+  <section class="case-section case-section--alt case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -189,34 +195,38 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #E8DFD3;">
-    <img src="/assets/images/cases/vaso-pronto/06-logo-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/06-logo-900.webp 900w, /assets/images/cases/vaso-pronto/06-logo-1600.webp 1600w, /assets/images/cases/vaso-pronto/06-logo-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1086" alt="Logo principal da Vaso Pronto em conhaque sobre creme" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #9E6755;">
-    <img src="/assets/images/cases/vaso-pronto/07-versoes-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/07-versoes-900.webp 900w, /assets/images/cases/vaso-pronto/07-versoes-1600.webp 1600w, /assets/images/cases/vaso-pronto/07-versoes-2400.webp 2400w"
-         sizes="100vw" width="1600" height="709" alt="Logo em quatro fundos: creme, terracota, bordô e conhaque" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #8A614A;">
-    <img src="/assets/images/cases/vaso-pronto/08-cores-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/08-cores-900.webp 900w, /assets/images/cases/vaso-pronto/08-cores-1600.webp 1600w, /assets/images/cases/vaso-pronto/08-cores-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1126" alt="Paleta em camadas de terra: creme #F2EADC, folha #6C7E4F, terracota #D2724E, bordô #66231F, manta #7A5744, terra #633B28 e conhaque #462513" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #DBCCB9;">
-    <img src="/assets/images/cases/vaso-pronto/09-tipografia-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/09-tipografia-900.webp 900w, /assets/images/cases/vaso-pronto/09-tipografia-1600.webp 1600w, /assets/images/cases/vaso-pronto/09-tipografia-2400.webp 2400w"
-         sizes="100vw" width="1600" height="971" alt="Tipografia: Cormorant Garamond nos títulos e Jost nos textos" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #9E5440;">
-    <img src="/assets/images/cases/vaso-pronto/10-estampa-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/10-estampa-900.webp 900w, /assets/images/cases/vaso-pronto/10-estampa-1600.webp 1600w, /assets/images/cases/vaso-pronto/10-estampa-2400.webp 2400w"
-         sizes="100vw" width="1600" height="891" alt="Estampa feita com as quatro peças do símbolo, em terracota e em bordô" loading="lazy" decoding="async">
+  <section class="case-boards case-boards--alt">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #E8DFD3;">
+        <img src="/assets/images/cases/vaso-pronto/06-logo-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/06-logo-900.webp 900w, /assets/images/cases/vaso-pronto/06-logo-1600.webp 1600w, /assets/images/cases/vaso-pronto/06-logo-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1086" alt="Logo principal da Vaso Pronto em conhaque sobre creme" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #9E6755;">
+        <img src="/assets/images/cases/vaso-pronto/07-versoes-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/07-versoes-900.webp 900w, /assets/images/cases/vaso-pronto/07-versoes-1600.webp 1600w, /assets/images/cases/vaso-pronto/07-versoes-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="709" alt="Logo em quatro fundos: creme, terracota, bordô e conhaque" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #8A614A;">
+        <img src="/assets/images/cases/vaso-pronto/08-cores-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/08-cores-900.webp 900w, /assets/images/cases/vaso-pronto/08-cores-1600.webp 1600w, /assets/images/cases/vaso-pronto/08-cores-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1126" alt="Paleta em camadas de terra: creme #F2EADC, folha #6C7E4F, terracota #D2724E, bordô #66231F, manta #7A5744, terra #633B28 e conhaque #462513" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #DBCCB9;">
+        <img src="/assets/images/cases/vaso-pronto/09-tipografia-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/09-tipografia-900.webp 900w, /assets/images/cases/vaso-pronto/09-tipografia-1600.webp 1600w, /assets/images/cases/vaso-pronto/09-tipografia-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="971" alt="Tipografia: Cormorant Garamond nos títulos e Jost nos textos" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #9E5440;">
+        <img src="/assets/images/cases/vaso-pronto/10-estampa-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/10-estampa-900.webp 900w, /assets/images/cases/vaso-pronto/10-estampa-1600.webp 1600w, /assets/images/cases/vaso-pronto/10-estampa-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="891" alt="Estampa feita com as quatro peças do símbolo, em terracota e em bordô" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- 03 APLICAÇÕES -->
-  <section class="case-section">
+  <section class="case-section case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -232,42 +242,46 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #B59079;">
-    <img src="/assets/images/cases/vaso-pronto/11-papelaria-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/11-papelaria-900.webp 900w, /assets/images/cases/vaso-pronto/11-papelaria-1600.webp 1600w, /assets/images/cases/vaso-pronto/11-papelaria-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1200" alt="Guia de cuidados, etiqueta com barbante e cartões de visita da Vaso Pronto" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #BD8F7E;">
-    <img src="/assets/images/cases/vaso-pronto/12-uniforme-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/12-uniforme-900.webp 900w, /assets/images/cases/vaso-pronto/12-uniforme-1600.webp 1600w, /assets/images/cases/vaso-pronto/12-uniforme-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1000" alt="Camiseta de visita em terracota e camiseta de serviço em bordô" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #C86E49;">
-    <img src="/assets/images/cases/vaso-pronto/13-campanha-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/13-campanha-900.webp 900w, /assets/images/cases/vaso-pronto/13-campanha-1600.webp 1600w, /assets/images/cases/vaso-pronto/13-campanha-2400.webp 2400w"
-         sizes="100vw" width="1600" height="811" alt="Frases da campanha de rua sobre terracota: &quot;O vaso chega pronto.&quot; e &quot;Este muro já tem jardim. E o seu?&quot;" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #959799;">
-    <img src="/assets/images/cases/vaso-pronto/14-outdoor-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/14-outdoor-900.webp 900w, /assets/images/cases/vaso-pronto/14-outdoor-1600.webp 1600w, /assets/images/cases/vaso-pronto/14-outdoor-2400.webp 2400w"
-         sizes="100vw" width="1600" height="900" alt="Outdoor com a frase &quot;Vaso vazio a gente não entrega&quot; e o vaso saindo do quadro" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board case-board--pair">
-    <div style="background-color: #9F9B8E;"><img src="/assets/images/cases/vaso-pronto/15-painel-no-muro-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/15-painel-no-muro-900.webp 900w, /assets/images/cases/vaso-pronto/15-painel-no-muro-1600.webp 1600w, /assets/images/cases/vaso-pronto/15-painel-no-muro-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="1067" alt="Painel em muro coberto de hera com a frase &quot;Este muro já tem jardim. E o seu?&quot;" loading="lazy" decoding="async"></div>
-    <div style="background-color: #957150;"><img src="/assets/images/cases/vaso-pronto/17-placa-de-jardim-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/17-placa-de-jardim-900.webp 900w, /assets/images/cases/vaso-pronto/17-placa-de-jardim-1600.webp 1600w, /assets/images/cases/vaso-pronto/17-placa-de-jardim-2400.webp 2400w"
-         sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="1200" alt="Placa em canteiro com a frase &quot;Jardim quase pronto&quot;" loading="lazy" decoding="async"></div>
-  </section>
-  <section class="case-board" style="background-color: #64574D;">
-    <img src="/assets/images/cases/vaso-pronto/16-carro-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/16-carro-900.webp 900w, /assets/images/cases/vaso-pronto/16-carro-1600.webp 1600w, /assets/images/cases/vaso-pronto/16-carro-2400.webp 2400w"
-         sizes="100vw" width="1600" height="890" alt="Carro da equipe com a frase &quot;O vaso chega pronto&quot; e as camadas de terra na lateral" loading="lazy" decoding="async">
+  <section class="case-boards">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #B59079;">
+        <img src="/assets/images/cases/vaso-pronto/11-papelaria-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/11-papelaria-900.webp 900w, /assets/images/cases/vaso-pronto/11-papelaria-1600.webp 1600w, /assets/images/cases/vaso-pronto/11-papelaria-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1200" alt="Guia de cuidados, etiqueta com barbante e cartões de visita da Vaso Pronto" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #BD8F7E;">
+        <img src="/assets/images/cases/vaso-pronto/12-uniforme-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/12-uniforme-900.webp 900w, /assets/images/cases/vaso-pronto/12-uniforme-1600.webp 1600w, /assets/images/cases/vaso-pronto/12-uniforme-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1000" alt="Camiseta de visita em terracota e camiseta de serviço em bordô" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #C86E49;">
+        <img src="/assets/images/cases/vaso-pronto/13-campanha-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/13-campanha-900.webp 900w, /assets/images/cases/vaso-pronto/13-campanha-1600.webp 1600w, /assets/images/cases/vaso-pronto/13-campanha-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="811" alt="Frases da campanha de rua sobre terracota: &quot;O vaso chega pronto.&quot; e &quot;Este muro já tem jardim. E o seu?&quot;" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #959799;">
+        <img src="/assets/images/cases/vaso-pronto/14-outdoor-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/14-outdoor-900.webp 900w, /assets/images/cases/vaso-pronto/14-outdoor-1600.webp 1600w, /assets/images/cases/vaso-pronto/14-outdoor-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="900" alt="Outdoor com a frase &quot;Vaso vazio a gente não entrega&quot; e o vaso saindo do quadro" loading="lazy" decoding="async">
+      </div>
+      <div class="case-boards__pair">
+        <div class="case-board" style="background-color: #9F9B8E;"><img src="/assets/images/cases/vaso-pronto/15-painel-no-muro-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/15-painel-no-muro-900.webp 900w, /assets/images/cases/vaso-pronto/15-painel-no-muro-1600.webp 1600w, /assets/images/cases/vaso-pronto/15-painel-no-muro-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="1067" alt="Painel em muro coberto de hera com a frase &quot;Este muro já tem jardim. E o seu?&quot;" loading="lazy" decoding="async"></div>
+        <div class="case-board" style="background-color: #957150;"><img src="/assets/images/cases/vaso-pronto/17-placa-de-jardim-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/17-placa-de-jardim-900.webp 900w, /assets/images/cases/vaso-pronto/17-placa-de-jardim-1600.webp 1600w, /assets/images/cases/vaso-pronto/17-placa-de-jardim-2400.webp 2400w"
+             sizes="(min-width: 1200px) 508px, (min-width: 1024px) calc(50vw - 92px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 48px)" width="1600" height="1200" alt="Placa em canteiro com a frase &quot;Jardim quase pronto&quot;" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="case-board" style="background-color: #64574D;">
+        <img src="/assets/images/cases/vaso-pronto/16-carro-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/16-carro-900.webp 900w, /assets/images/cases/vaso-pronto/16-carro-1600.webp 1600w, /assets/images/cases/vaso-pronto/16-carro-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="890" alt="Carro da equipe com a frase &quot;O vaso chega pronto&quot; e as camadas de terra na lateral" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- 04 INSTAGRAM -->
-  <section class="case-section case-section--alt">
+  <section class="case-section case-section--alt case-section--lead">
     <div class="container">
       <div class="case-block reveal">
         <div class="case-block__label">
@@ -282,20 +296,24 @@
     </div>
   </section>
 
-  <section class="case-board" style="background-color: #B0A190;">
-    <img src="/assets/images/cases/vaso-pronto/18-instagram-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/18-instagram-900.webp 900w, /assets/images/cases/vaso-pronto/18-instagram-1600.webp 1600w, /assets/images/cases/vaso-pronto/18-instagram-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1120" alt="Três celulares com post, perfil e story da Vaso Pronto" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #978F7C;">
-    <img src="/assets/images/cases/vaso-pronto/19-posts-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/19-posts-900.webp 900w, /assets/images/cases/vaso-pronto/19-posts-1600.webp 1600w, /assets/images/cases/vaso-pronto/19-posts-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1950" alt="Mural com dezesseis peças do feed da Vaso Pronto" loading="lazy" decoding="async">
-  </section>
-  <section class="case-board" style="background-color: #502F1D;">
-    <img src="/assets/images/cases/vaso-pronto/20-fechamento-1600.webp"
-         srcset="/assets/images/cases/vaso-pronto/20-fechamento-900.webp 900w, /assets/images/cases/vaso-pronto/20-fechamento-1600.webp 1600w, /assets/images/cases/vaso-pronto/20-fechamento-2400.webp 2400w"
-         sizes="100vw" width="1600" height="971" alt="Logo da Vaso Pronto em creme sobre conhaque, com camadas de terra embaixo" loading="lazy" decoding="async">
+  <section class="case-boards case-boards--alt">
+    <div class="container case-boards__list">
+      <div class="case-board" style="background-color: #B0A190;">
+        <img src="/assets/images/cases/vaso-pronto/18-instagram-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/18-instagram-900.webp 900w, /assets/images/cases/vaso-pronto/18-instagram-1600.webp 1600w, /assets/images/cases/vaso-pronto/18-instagram-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1120" alt="Três celulares com post, perfil e story da Vaso Pronto" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #978F7C;">
+        <img src="/assets/images/cases/vaso-pronto/19-posts-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/19-posts-900.webp 900w, /assets/images/cases/vaso-pronto/19-posts-1600.webp 1600w, /assets/images/cases/vaso-pronto/19-posts-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="1950" alt="Mural com dezesseis peças do feed da Vaso Pronto" loading="lazy" decoding="async">
+      </div>
+      <div class="case-board" style="background-color: #502F1D;">
+        <img src="/assets/images/cases/vaso-pronto/20-fechamento-1600.webp"
+             srcset="/assets/images/cases/vaso-pronto/20-fechamento-900.webp 900w, /assets/images/cases/vaso-pronto/20-fechamento-1600.webp 1600w, /assets/images/cases/vaso-pronto/20-fechamento-2400.webp 2400w"
+             sizes="(min-width: 1200px) 1040px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)" width="1600" height="971" alt="Logo da Vaso Pronto em creme sobre conhaque, com camadas de terra embaixo" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
   <!-- CTA -->

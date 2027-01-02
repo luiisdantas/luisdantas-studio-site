@@ -110,11 +110,14 @@
     .ps-section--lavanda { background: var(--ps-lavanda-light); }
     .ps-section--dark { background: var(--ps-grafite); }
 
+    /* mesma largura e margem lateral dos outros cases */
     .ps-container {
-      max-width: 1080px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
+    @media (min-width: 768px) { .ps-container { padding: 0 48px; } }
+    @media (min-width: 1024px) { .ps-container { padding: 0 80px; } }
 
     .ps-section-label {
       display: block;
